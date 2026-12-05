@@ -1,13 +1,58 @@
 
+"use client";
+
+import { useState } from "react";
+
 export default function Home() {
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  async function handleBooking(event) {
+    event.preventDefault();
+
+    setLoading(true);
+    setMessage("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const bookingData = {
+      name: formData.get("name"),
+      phone: formData.get("phone"),
+      checkIn: formData.get("checkIn"),
+      checkOut: formData.get("checkOut"),
+      guests: Number(formData.get("guests"))
+    };
+
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(bookingData)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Booking failed.");
+      }
+
+      setMessage("Your booking request was submitted successfully!");
+      form.reset();
+
+    } catch (error) {
+      setMessage(error.message || "Unable to submit booking. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <>
-      {/* Header */}
       <header className="header">
-        <a href="#home" className="logo">
-          KAMRAN GUEST HOUSE
-        </a>
-
+        <a href="#home" className="logo">KAMRAN GUEST HOUSE</a>
         <nav>
           <a href="#home">Home</a>
           <a href="#about">About Us</a>
@@ -15,20 +60,15 @@ export default function Home() {
           <a href="#gallery">Gallery</a>
           <a href="#contact">Contact</a>
         </nav>
-
-        <a href="#booking" className="book-button">
-          Book Your Stay
-        </a>
+        <a href="#booking" className="book-button">Book Your Stay</a>
       </header>
 
-      {/* Hero */}
       <section className="hero" id="home">
         <div className="hero-slideshow">
           <img className="hero-slide slide-one" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32" alt="Luxury guest house room" />
           <img className="hero-slide slide-two" src="https://images.unsplash.com/photo-1566073771259-6a8506099945" alt="Luxury hotel swimming pool" />
           <img className="hero-slide slide-three" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d" alt="Beautiful hotel interior" />
         </div>
-
         <div className="hero-content">
           <h1>Experience Comfort <br />& Hospitality</h1>
           <p>Enjoy a comfortable and relaxing stay in the heart of Mirpur, AJK.</p>
@@ -36,7 +76,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About */}
       <section className="about" id="about">
         <p className="section-label">ABOUT US</p>
         <h2>Welcome to Kamran Guest House</h2>
@@ -45,12 +84,10 @@ export default function Home() {
         <a href="#rooms">Discover Our Rooms</a>
       </section>
 
-      {/* Rooms */}
       <section className="rooms" id="rooms">
         <p className="section-label">OUR ACCOMMODATION</p>
         <h2>Discover Our Rooms</h2>
         <p>Find the perfect space for a comfortable and relaxing stay.</p>
-
         <div className="room-list">
           <div className="room-card">
             <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32" alt="Deluxe Room" />
@@ -58,14 +95,12 @@ export default function Home() {
             <p>A stylish and comfortable room for a relaxing stay.</p>
             <a href="#booking">Book Now</a>
           </div>
-
           <div className="room-card">
             <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427" alt="Luxury Room" />
             <h3>Luxury Room</h3>
             <p>Enjoy extra comfort in a beautifully designed space.</p>
             <a href="#booking">Book Now</a>
           </div>
-
           <div className="room-card">
             <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0" alt="Family Room" />
             <h3>Family Room</h3>
@@ -75,12 +110,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Facilities */}
       <section className="facilities">
         <p className="section-label">WHAT WE OFFER</p>
         <h2>Our Facilities</h2>
         <p>Everything you need for a comfortable stay.</p>
-
         <div className="facility-list">
           <div><h3>Free Wi-Fi</h3><p>Stay connected throughout your visit.</p></div>
           <div><h3>Parking</h3><p>Convenient parking for guests.</p></div>
@@ -91,12 +124,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Gallery */}
       <section className="gallery" id="gallery">
         <p className="section-label">EXPLORE OUR PROPERTY</p>
         <h2>Our Gallery</h2>
         <p>Take a look at the comfort and experience we offer.</p>
-
         <div className="gallery-list">
           <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945" alt="Hotel Exterior" />
           <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32" alt="Guest Room" />
@@ -107,46 +138,47 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Separate Booking Section */}
       <section className="booking" id="booking">
         <p className="section-label">RESERVE YOUR STAY</p>
         <h2>Book Your Stay With Us</h2>
         <p>Plan your visit and enjoy a comfortable experience at Kamran Guest House.</p>
 
-        <form>
+        <form onSubmit={handleBooking}>
           <label>Full Name</label>
-          <input type="text" placeholder="Enter your name" />
+          <input type="text" name="name" placeholder="Enter your name" required />
 
-          <label>Email Address</label>
-          <input type="email" placeholder="Enter your email" />
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="Enter your phone number" required />
 
           <label>Check In</label>
-          <input type="date" />
+          <input type="date" name="checkIn" required />
 
           <label>Check Out</label>
-          <input type="date" />
+          <input type="date" name="checkOut" required />
 
           <label>Number of Guests</label>
-          <select defaultValue="">
+          <select name="guests" defaultValue="" required>
             <option value="" disabled>Select guests</option>
-            <option>1 Guest</option>
-            <option>2 Guests</option>
-            <option>3 Guests</option>
-            <option>4 Guests</option>
-            <option>5+ Guests</option>
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5+ Guests</option>
           </select>
 
-          <button type="button">Submit Booking Request</button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Submitting..." : "Submit Booking Request"}
+          </button>
+
+          {message && <p role="status">{message}</p>}
         </form>
       </section>
 
-      {/* Compact Footer - No Booking Form Inside */}
       <footer id="contact">
         <div>
           <h3>KAMRAN GUEST HOUSE</h3>
           <p>Experience comfort, hospitality and relaxation in the heart of Mirpur, AJK.</p>
         </div>
-
         <div>
           <h3>Quick Links</h3>
           <a href="#home">Home</a>
@@ -154,14 +186,12 @@ export default function Home() {
           <a href="#about">About Us</a>
           <a href="#gallery">Gallery</a>
         </div>
-
         <div>
           <h3>Contact Us</h3>
           <p>Mirpur, Azad Kashmir, Pakistan</p>
           <p>Contact: Add your phone number</p>
           <p>Email: Add your email</p>
         </div>
-
         <p className="copyright">© 2026 Kamran Guest House. All Rights Reserved.</p>
       </footer>
     </>
