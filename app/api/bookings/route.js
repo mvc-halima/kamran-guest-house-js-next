@@ -1,7 +1,9 @@
 
-
 import { NextResponse } from "next/server";
-import { supabase } from "../../../lib/supabase";
+import connectDB from "../../../lib/mongodb";
+import Booking from "../../../lib/Booking";
+
+export const runtime = "nodejs";
 
 // GET: Check whether the API is working
 export async function GET() {
@@ -11,14 +13,13 @@ export async function GET() {
   });
 }
 
-// POST: Save booking information in Supabase
+// POST: Save booking information in MongoDB
 export async function POST(request) {
   try {
     const bookingData = await request.json();
 
     const { name, phone, checkIn, checkOut, guests } = bookingData;
 
-    // Check required information
     if (!name || !phone || !checkIn || !checkOut || !guests) {
       return NextResponse.json({
         success: false,
@@ -37,41 +38,28 @@ export async function POST(request) {
       }, { status: 400 });
     }
 
-    // Insert booking into Supabase
-    const { data, error } = await supabase
-      .from("bookings")
-      .insert([
-        {
-          name,
-          phone,
-          check_in: checkIn,
-          check_out: checkOut,
-          guests: Number(guests)
-        }
-      ])
-      .select()
-      .single();
+    await connectDB();
 
-    if (error) {
-      console.error("Supabase booking error:", error);
-
-      return NextResponse.json({
-        success: false,
-        message: "Unable to save booking. Please try again."
-      }, { status: 500 });
-    }
+    const booking = await Booking.create({
+      name,
+      phone,
+      check_in: checkIn,
+      check_out: checkOut,
+      guests: Number(guests)
+    });
 
     return NextResponse.json({
       success: true,
       message: "Booking saved successfully!",
-      booking: data
+      booking
     });
 
   } catch (error) {
+    console.error("MongoDB booking error:", error);
+
     return NextResponse.json({
       success: false,
-      message: "Invalid booking information."
-    }, { status: 400 });
+      message: "Unable to save booking. Please try again."
+    }, { status: 500 });
   }
 }
-
