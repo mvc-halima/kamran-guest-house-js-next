@@ -1,8 +1,7 @@
 
 import { NextResponse } from "next/server";
 import { connectDB } from "../../../lib/mongodb";
-import Booking from "../../../lib/Booking";
-
+import Booking from "../../../lib/booking";
 export const runtime = "nodejs";
 
 // GET: Check whether the API is working
