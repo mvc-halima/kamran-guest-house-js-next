@@ -1,29 +1,29 @@
 
 import { NextResponse } from "next/server";
-import { connectDB } from "../../../lib/mongodb";
-import Booking from "../../../lib/booking";
+import { supabase } from "../../../lib/supabase";
+
 export const runtime = "nodejs";
 
-// GET: Check whether the API is working
+// Check API
 export async function GET() {
   return NextResponse.json({
     success: true,
-    message: "Booking API is working!"
+    message: "Supabase Booking API is working!"
   });
 }
 
-// POST: Save booking information in MongoDB
+// Save customer booking
 export async function POST(request) {
   try {
-    const bookingData = await request.json();
+    const data = await request.json();
 
-    const { name, phone, checkIn, checkOut, guests } = bookingData;
+    const { name, phone, checkIn, checkOut, guests } = data;
 
     if (!name || !phone || !checkIn || !checkOut || !guests) {
-      return NextResponse.json({
-        success: false,
-        message: "Please provide all booking information."
-      }, { status: 400 });
+      return NextResponse.json(
+        { success: false, message: "Please fill in all booking details." },
+        { status: 400 }
+      );
     }
 
     if (
@@ -31,21 +31,34 @@ export async function POST(request) {
       Number(guests) < 1 ||
       new Date(checkOut) <= new Date(checkIn)
     ) {
-      return NextResponse.json({
-        success: false,
-        message: "Please provide valid booking details."
-      }, { status: 400 });
+      return NextResponse.json(
+        { success: false, message: "Invalid booking details." },
+        { status: 400 }
+      );
     }
 
-    await connectDB();
+    const { data: booking, error } = await supabase
+      .from("bookings")
+      .insert([
+        {
+          name,
+          phone,
+          check_in: checkIn,
+          check_out: checkOut,
+          guests: Number(guests),
+          status: "Pending"
+        }
+      ])
+      .select()
+      .single();
 
-    const booking = await Booking.create({
-      name,
-      phone,
-      check_in: checkIn,
-      check_out: checkOut,
-      guests: Number(guests)
-    });
+    if (error) {
+      console.error("Supabase booking error:", error);
+      return NextResponse.json(
+        { success: false, message: "Unable to save booking." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
@@ -54,11 +67,11 @@ export async function POST(request) {
     });
 
   } catch (error) {
-    console.error("MongoDB booking error:", error);
+    console.error("Booking error:", error);
 
-    return NextResponse.json({
-      success: false,
-      message: "Unable to save booking. Please try again."
-    }, { status: 500 });
+    return NextResponse.json(
+      { success: false, message: "Something went wrong." },
+      { status: 500 }
+    );
   }
 }
