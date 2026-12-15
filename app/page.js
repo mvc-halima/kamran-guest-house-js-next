@@ -3,7 +3,9 @@ export default function Home() {
   return (
     <>
       <header className="header">
-        <a href="#home" className="logo">KAMRAN GUEST HOUSE</a>
+        <a href="#home" className="logo">
+          KAMRAN GUEST HOUSE
+        </a>
 
         <nav>
           <a href="#home">Home</a>
@@ -18,22 +20,25 @@ export default function Home() {
         </a>
       </header>
 
+      {/* HERO SECTION */}
       <section className="hero" id="home">
         <div className="hero-slideshow">
           <img
             className="hero-slide slide-one"
-            src="https://images.unsplash.com/photo-1611892440504-42a792e24d32"
-            alt="Luxury guest house room"
+            src="/JPG1.JPG"
+            alt="Kamran Guest House room"
           />
+
           <img
             className="hero-slide slide-two"
-            src="https://images.unsplash.com/photo-1566073771259-6a8506099945"
-            alt="Luxury hotel swimming pool"
+            src="/JPG2.JPG"
+            alt="Kamran Guest House interior"
           />
+
           <img
             className="hero-slide slide-three"
-            src="https://images.unsplash.com/photo-1571896349842-33c89424de2d"
-            alt="Beautiful hotel interior"
+            src="/JPG3.JPG"
+            alt="Kamran Guest House"
           />
         </div>
 
@@ -52,6 +57,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ABOUT SECTION */}
       <section className="about" id="about">
         <p className="section-label">ABOUT US</p>
 
@@ -70,55 +76,24 @@ export default function Home() {
         <a href="#rooms">Discover Our Rooms</a>
       </section>
 
+      {/* ROOMS SECTION - PHOTOGRAPHS ONLY */}
       <section className="rooms" id="rooms">
         <p className="section-label">OUR ACCOMMODATION</p>
 
-        <h2>Discover Our Rooms</h2>
+        <h2>Explore Our Rooms</h2>
 
-        <p>Find the perfect space for a comfortable and relaxing stay.</p>
+        <p>
+          Take a look at our comfortable rooms and beautiful interiors.
+        </p>
 
-        <div className="room-list">
-          <div className="room-card">
-            <img
-              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32"
-              alt="Deluxe Room"
-            />
-
-            <h3>Deluxe Room</h3>
-
-            <p>A stylish and comfortable room for a relaxing stay.</p>
-
-            <a href="/booking">Book Now</a>
-          </div>
-
-          <div className="room-card">
-            <img
-              src="https://images.unsplash.com/photo-1590490360182-c33d57733427"
-              alt="Luxury Room"
-            />
-
-            <h3>Luxury Room</h3>
-
-            <p>Enjoy extra comfort in a beautifully designed space.</p>
-
-            <a href="/booking">Book Now</a>
-          </div>
-
-          <div className="room-card">
-            <img
-              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
-              alt="Family Room"
-            />
-
-            <h3>Family Room</h3>
-
-            <p>A spacious option for families and group stays.</p>
-
-            <a href="/booking">Book Now</a>
-          </div>
+        <div className="room-photo-grid">
+          <img src="/JPG1.JPG" alt="Kamran Guest House room 1" />
+          <img src="/JPG2.JPG" alt="Kamran Guest House room 2" />
+          <img src="/JPG3.JPG" alt="Kamran Guest House room 3" />
         </div>
       </section>
 
+      {/* FACILITIES SECTION */}
       <section className="facilities">
         <p className="section-label">WHAT WE OFFER</p>
 
@@ -159,6 +134,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* GALLERY SECTION */}
       <section className="gallery" id="gallery">
         <p className="section-label">EXPLORE OUR PROPERTY</p>
 
@@ -167,38 +143,13 @@ export default function Home() {
         <p>Take a look at the comfort and experience we offer.</p>
 
         <div className="gallery-list">
-          <img
-            src="https://images.unsplash.com/photo-1566073771259-6a8506099945"
-            alt="Hotel Exterior"
-          />
-
-          <img
-            src="https://images.unsplash.com/photo-1611892440504-42a792e24d32"
-            alt="Guest Room"
-          />
-
-          <img
-            src="https://images.unsplash.com/photo-1571896349842-33c89424de2d"
-            alt="Swimming Pool"
-          />
-
-          <img
-            src="https://images.unsplash.com/photo-1590490360182-c33d57733427"
-            alt="Luxury Bedroom"
-          />
-
-          <img
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
-            alt="Interior"
-          />
-
-          <img
-            src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6"
-            alt="Hotel Interior"
-          />
+          <img src="/JPG1.JPG" alt="Kamran Guest House photograph 1" />
+          <img src="/JPG2.JPG" alt="Kamran Guest House photograph 2" />
+          <img src="/JPG3.JPG" alt="Kamran Guest House photograph 3" />
         </div>
       </section>
 
+      {/* FOOTER */}
       <footer id="contact">
         <div>
           <h3>KAMRAN GUEST HOUSE</h3>
