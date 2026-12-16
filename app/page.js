@@ -77,55 +77,51 @@ export default function Home() {
         <a href="#rooms">Discover Our Rooms</a>
       </section>
 
-      {/* ROOMS SECTION */}
-      <section className="rooms" id="rooms">
-        <p className="section-label">OUR ACCOMMODATION</p>
+     
+      
+{/* ROOMS SECTION */}
+<section id="rooms" className="rooms-section">
+  <div className="section-heading">
+    <h2>Our Rooms</h2>
+    <p>Comfortable rooms for a relaxing stay.</p>
+  </div>
 
-        <h2>Discover Our Rooms</h2>
+  <div
+    style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+      gap: "20px",
+      marginTop: "30px",
+    }}
+  >
+    <img src="/DSC_8699.JPG" alt="Kamran Guest House room 1"
+      style={{ width: "100%", height: "260px", objectFit: "cover", borderRadius: "10px" }} />
 
-        <p>Find the perfect space for a comfortable and relaxing stay.</p>
+    <img src="/DSC_8688.JPG" alt="Kamran Guest House room 2"
+      style={{ width: "100%", height: "260px", objectFit: "cover", borderRadius: "10px" }} />
 
-        <div className="room-list">
-          <div className="room-card">
-            <img
-              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32"
-              alt="Deluxe Room"
-            />
+    <img src="/DSC_8687.JPG" alt="Kamran Guest House room 3"
+      style={{ width: "100%", height: "260px", objectFit: "cover", borderRadius: "10px" }} />
 
-            <h3>Deluxe Room</h3>
+    <img src="/DSC_8686%20(1).JPG" alt="Kamran Guest House room 4"
+      style={{ width: "100%", height: "260px", objectFit: "cover", borderRadius: "10px" }} />
+  </div>
 
-            <p>A stylish and comfortable room for a relaxing stay.</p>
+  <p style={{
+    maxWidth: "850px",
+    margin: "25px auto",
+    textAlign: "center",
+    lineHeight: "1.8",
+  }}>
+    Kamran Guest House offers two types of room occupancy, with comfortable
+    accommodation for up to 2 guests or up to 3 guests, making it suitable
+    for different travel needs.
+  </p>
 
-            <a href="/booking">Book Now</a>
-          </div>
-
-          <div className="room-card">
-            <img
-              src="https://images.unsplash.com/photo-1590490360182-c33d57733427"
-              alt="Luxury Room"
-            />
-
-            <h3>Luxury Room</h3>
-
-            <p>Enjoy extra comfort in a beautifully designed space.</p>
-
-            <a href="/booking">Book Now</a>
-          </div>
-
-          <div className="room-card">
-            <img
-              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
-              alt="Family Room"
-            />
-
-            <h3>Family Room</h3>
-
-            <p>A spacious option for families and group stays.</p>
-
-            <a href="/booking">Book Now</a>
-          </div>
-        </div>
-      </section>
+  <div style={{ textAlign: "center", marginTop: "20px" }}>
+    <a href="/booking" className="btn">Book Now</a>
+  </div>
+</section>
 
       {/* FACILITIES SECTION */}
       <section className="facilities">
