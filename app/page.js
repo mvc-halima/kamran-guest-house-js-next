@@ -2,6 +2,7 @@
 export default function Home() {
   return (
     <>
+      {/* HEADER */}
       <header className="header">
         <a href="#home" className="logo">
           KAMRAN GUEST HOUSE
@@ -25,20 +26,20 @@ export default function Home() {
         <div className="hero-slideshow">
           <img
             className="hero-slide slide-one"
-            src="/JPG1.JPG"
+            src="/JPG1.jpg"
             alt="Kamran Guest House room"
           />
 
           <img
             className="hero-slide slide-two"
-            src="/JPG2.JPG"
+            src="/JPG2.jpg"
             alt="Kamran Guest House interior"
           />
 
           <img
             className="hero-slide slide-three"
-            src="/JPG3.JPG"
-            alt="Kamran Guest House"
+            src="/JPG3.jpg"
+            alt="Kamran Guest House accommodation"
           />
         </div>
 
@@ -87,9 +88,20 @@ export default function Home() {
         </p>
 
         <div className="room-photo-grid">
-          <img src="/JPG1.JPG" alt="Kamran Guest House room 1" />
-          <img src="/JPG2.JPG" alt="Kamran Guest House room 2" />
-          <img src="/JPG3.JPG" alt="Kamran Guest House room 3" />
+          <img
+            src="/JPG1.jpg"
+            alt="Kamran Guest House room 1"
+          />
+
+          <img
+            src="/JPG2.jpg"
+            alt="Kamran Guest House room 2"
+          />
+
+          <img
+            src="/JPG3.jpg"
+            alt="Kamran Guest House room 3"
+          />
         </div>
       </section>
 
@@ -143,9 +155,20 @@ export default function Home() {
         <p>Take a look at the comfort and experience we offer.</p>
 
         <div className="gallery-list">
-          <img src="/JPG1.JPG" alt="Kamran Guest House photograph 1" />
-          <img src="/JPG2.JPG" alt="Kamran Guest House photograph 2" />
-          <img src="/JPG3.JPG" alt="Kamran Guest House photograph 3" />
+          <img
+            src="/JPG1.jpg"
+            alt="Kamran Guest House photograph 1"
+          />
+
+          <img
+            src="/JPG2.jpg"
+            alt="Kamran Guest House photograph 2"
+          />
+
+          <img
+            src="/JPG3.jpg"
+            alt="Kamran Guest House photograph 3"
+          />
         </div>
       </section>
 
