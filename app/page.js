@@ -17,7 +17,7 @@ export default function Home() {
         <nav>
           <a href="#home">Home</a>
           <a href="#about">About Us</a>
-          <a href="#rooms">Our Rooms</a>
+          <a href="/rooms">Our Rooms</a>
           <a href="#gallery">Gallery</a>
           <a href="#contact">Contact</a>
         </nav>
