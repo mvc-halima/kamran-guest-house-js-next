@@ -1,13 +1,10 @@
+"use client";
 
+import { useState } from "react";
 export default function Home() {
-  return (
-    <>
-      {/* HEADER */}
-      <header className="header">
-        <a href="#home" className="logo">
-          KAMRAN GUEST HOUSE
-        </a>
+  const [selectedRoomImage, setSelectedRoomImage] = useState(null);
 
+  return (
         <nav>
           <a href="#home">Home</a>
           <a href="#about">About Us</a>
