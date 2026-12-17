@@ -1,16 +1,10 @@
 
-"use client";
-
-import { useState } from "react";
-
 export default function Home() {
-  const [selectedRoomImage, setSelectedRoomImage] = useState(null);
-
   return (
     <>
       {/* HEADER */}
       <header className="header">
-        <a href="#home" className="logo">
+        <a href="/" className="logo">
           KAMRAN GUEST HOUSE
         </a>
 
@@ -58,7 +52,7 @@ export default function Home() {
             Enjoy a comfortable and relaxing stay in the heart of Mirpur, AJK.
           </p>
 
-          <a href="#rooms" className="book-button">
+          <a href="/rooms" className="book-button">
             Explore Our Rooms
           </a>
         </div>
@@ -80,131 +74,11 @@ export default function Home() {
           comfortable accommodation experience.
         </p>
 
-        <a href="#rooms">Discover Our Rooms</a>
-      </section>
-
-      {/* ROOMS SECTION */}
-      <section id="rooms" className="rooms-section">
-        <div className="section-heading">
-          <h2>Our Rooms</h2>
-          <p>Comfortable rooms for a relaxing stay.</p>
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-            gap: "20px",
-            marginTop: "30px",
-          }}
-        >
-          {[
-            "/DSC_8699.JPG",
-            "/DSC_8688.JPG",
-            "/DSC_8687.JPG",
-            "/DSC_8686%20(1).JPG",
-          ].map((image, index) => (
-            <button
-              key={image}
-              type="button"
-              onClick={() => setSelectedRoomImage(image)}
-              aria-label={`View room picture ${index + 1}`}
-              style={{
-                border: "none",
-                padding: 0,
-                background: "none",
-                cursor: "pointer",
-                width: "100%",
-              }}
-            >
-              <img
-                src={image}
-                alt={`Kamran Guest House room ${index + 1}`}
-                style={{
-                  width: "100%",
-                  height: "260px",
-                  objectFit: "cover",
-                  borderRadius: "10px",
-                  display: "block",
-                }}
-              />
-            </button>
-          ))}
-        </div>
-
-        <div
-          style={{
-            maxWidth: "850px",
-            margin: "30px auto",
-            textAlign: "center",
-            lineHeight: "1.9",
-          }}
-        >
-          <p>
-            Our 3-seater rooms feature one master bed, two single beds,
-            one cupboard and two chairs. Our 2-seater rooms include
-            two single beds, one cupboard and two chairs.
-          </p>
-        </div>
-
-        <div style={{ textAlign: "center", marginTop: "20px" }}>
-          <a href="/booking" className="btn">
-            Book Now
-          </a>
-        </div>
-
-        {/* FULL-SIZE ROOM IMAGE */}
-        {selectedRoomImage && (
-          <div
-            onClick={() => setSelectedRoomImage(null)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0, 0, 0, 0.9)",
-              zIndex: 9999,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "25px",
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedRoomImage(null)}
-              aria-label="Close image"
-              style={{
-                position: "absolute",
-                top: "20px",
-                right: "25px",
-                background: "white",
-                border: "none",
-                borderRadius: "50%",
-                width: "42px",
-                height: "42px",
-                fontSize: "26px",
-                cursor: "pointer",
-              }}
-            >
-              ×
-            </button>
-
-            <img
-              src={selectedRoomImage}
-              alt="Full-size Kamran Guest House room"
-              onClick={(event) => event.stopPropagation()}
-              style={{
-                maxWidth: "95%",
-                maxHeight: "90vh",
-                objectFit: "contain",
-                borderRadius: "8px",
-              }}
-            />
-          </div>
-        )}
+        <a href="/rooms">Discover Our Rooms</a>
       </section>
 
       {/* FACILITIES SECTION */}
-      <section className="facilities">
+      <section className="facilities" id="facilities">
         <p className="section-label">WHAT WE OFFER</p>
 
         <h2>Our Facilities</h2>
@@ -300,9 +174,10 @@ export default function Home() {
           <h3>Quick Links</h3>
 
           <a href="#home">Home</a>
-          <a href="#rooms">Our Rooms</a>
+          <a href="/rooms">Our Rooms</a>
           <a href="#about">About Us</a>
           <a href="#gallery">Gallery</a>
+          <a href="#facilities">Facilities</a>
         </div>
 
         <div>
