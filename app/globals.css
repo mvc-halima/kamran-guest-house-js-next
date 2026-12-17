@@ -412,6 +412,142 @@ section > p {
 }
 
 /* GALLERY */
+/* =================================
+   KAMRAN GUEST HOUSE - ROOMS PAGE
+================================= */
+
+.rooms-page {
+  background: #f8f5ef;
+  color: #202723;
+  min-height: 100vh;
+}
+
+.rooms-hero {
+  background: #14283b;
+  color: #fff;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.rooms-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 52px;
+  margin: 0 0 15px;
+}
+
+.rooms-hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #e5e5e5;
+  line-height: 1.8;
+}
+
+.rooms-gallery {
+  max-width: 1150px;
+  margin: auto;
+  padding: 75px 25px;
+}
+
+.rooms-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.rooms-heading span {
+  color: #b18a50;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.rooms-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.rooms-heading p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.room-images {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.room-images img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.room-images img:hover {
+  transform: scale(1.02);
+}
+
+.rooms-description {
+  max-width: 850px;
+  margin: 55px auto 0;
+  text-align: center;
+}
+
+.rooms-description h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+}
+
+.rooms-description p {
+  color: #555;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.rooms-description .book-button {
+  display: inline-block;
+  background: #c49a5a;
+  color: #14283b;
+  padding: 15px 30px;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.rooms-description .book-button:hover {
+  background: #d6b477;
+}
+
+@media (max-width: 650px) {
+  .rooms-hero {
+    padding: 65px 20px;
+  }
+
+  .rooms-hero h1 {
+    font-size: 38px;
+  }
+
+  .rooms-gallery {
+    padding: 50px 18px;
+  }
+
+  .rooms-heading h2 {
+    font-size: 29px;
+  }
+
+  .room-images {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .room-images img {
+    height: 260px;
+  }
+}
+
 
 .gallery {
   background: var(--white);
