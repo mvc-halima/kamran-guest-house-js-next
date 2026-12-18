@@ -59,23 +59,82 @@ export default function Home() {
       </section>
 
       {/* ABOUT SECTION */}
-      <section className="about" id="about">
-        <p className="section-label">ABOUT US</p>
+      
+{/* ABOUT SECTION */}
+<section className="about about-professional" id="about">
 
-        <h2>Welcome to Kamran Guest House</h2>
+  <div className="about-container">
 
-        <p>
-          Experience comfort, convenience and warm hospitality at Kamran
-          Guest House in Mirpur, Azad Kashmir.
-        </p>
+    {/* RECEPTION IMAGE */}
+    <div className="about-image">
+      <img
+        src="/reception.jpg"
+        alt="Kamran Guest House reception"
+      />
+    </div>
 
-        <p>
-          Our aim is to provide guests with a relaxing environment and a
-          comfortable accommodation experience.
-        </p>
+    {/* ABOUT INFORMATION */}
+    <div className="about-content">
 
-        <a href="/rooms">Discover Our Rooms</a>
-      </section>
+      <span className="about-label">
+        WELCOME TO KAMRAN GUEST HOUSE
+      </span>
+
+      <h2>A Warm Welcome Awaits You</h2>
+
+      <h4>COMFORT · CARE · HOSPITALITY</h4>
+
+      <p>
+        Welcome to Kamran Guest House, where comfort,
+        convenience and warm hospitality come together.
+      </p>
+
+      <p>
+        Located in Mirpur, Azad Kashmir, Kamran Guest House
+        offers a welcoming environment for guests seeking
+        a comfortable and relaxing stay. We aim to provide
+        a pleasant accommodation experience with attention
+        to guest comfort and convenience.
+      </p>
+
+      <p>
+        Our focus is to make every visit welcoming,
+        comfortable and memorable.
+      </p>
+
+      <a href="/rooms" className="about-button">
+        Explore Our Rooms →
+      </a>
+
+    </div>
+  </div>
+
+  {/* HIGHLIGHTS */}
+  <div className="about-highlights">
+
+    <div className="about-highlight">
+      <span>🛏️</span>
+      <p>Comfortable Rooms</p>
+    </div>
+
+    <div className="about-highlight">
+      <span>♧</span>
+      <p>Guest Hospitality</p>
+    </div>
+
+    <div className="about-highlight">
+      <span>🛡️</span>
+      <p>Safe & Secure</p>
+    </div>
+
+    <div className="about-highlight">
+      <span>📍</span>
+      <p>Mirpur Location</p>
+    </div>
+
+  </div>
+
+</section>
 
       {/* FACILITIES SECTION */}
       <section className="facilities" id="facilities">
