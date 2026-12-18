@@ -67,11 +67,11 @@ export default function Home() {
 
     {/* RECEPTION IMAGE */}
     <div className="about-image">
-      <img
-        src="/reception.jpg"
-        alt="Kamran Guest House reception"
-      />
-    </div>
+  <img
+    src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1200&q=85"
+    alt="Kamran Guest House reception"
+  />
+</div>
 
     {/* ABOUT INFORMATION */}
     <div className="about-content">
