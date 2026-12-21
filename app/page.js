@@ -60,18 +60,20 @@ export default function Home() {
 
       {/* ABOUT SECTION */}
       <section className="about about-professional" id="about">
+
         <div className="about-container">
 
           {/* RECEPTION IMAGE */}
           <div className="about-image">
             <img
-              src="/Elegant%20Kamran%20Guest%20House%20Reception.png"
+              src="/490564756_2872966406218396_7503601381627095794_n.jpg"
               alt="Kamran Guest House reception"
             />
           </div>
 
           {/* ABOUT INFORMATION */}
           <div className="about-content">
+
             <span className="about-label">
               WELCOME TO KAMRAN GUEST HOUSE
             </span>
@@ -101,11 +103,13 @@ export default function Home() {
             <a href="/rooms" className="about-button">
               Explore Our Rooms →
             </a>
+
           </div>
         </div>
 
         {/* GUEST HOUSE HIGHLIGHTS */}
         <div className="about-highlights">
+
           <div className="about-highlight">
             <span>🛏️</span>
             <p>Comfortable Rooms</p>
@@ -125,6 +129,7 @@ export default function Home() {
             <span>📍</span>
             <p>Mirpur Location</p>
           </div>
+
         </div>
       </section>
 
@@ -137,6 +142,7 @@ export default function Home() {
         <p>Everything you need for a comfortable stay.</p>
 
         <div className="facility-list">
+
           <div>
             <h3>Free Wi-Fi</h3>
             <p>Stay connected throughout your visit.</p>
@@ -166,6 +172,7 @@ export default function Home() {
             <h3>Smart Entertainment</h3>
             <p>Enjoy entertainment in your room.</p>
           </div>
+
         </div>
       </section>
 
@@ -178,6 +185,7 @@ export default function Home() {
         <p>Take a look at the comfort and experience we offer.</p>
 
         <div className="gallery-list">
+
           <img
             src="https://images.unsplash.com/photo-1566073771259-6a8506099945"
             alt="Hotel Exterior"
@@ -207,11 +215,13 @@ export default function Home() {
             src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6"
             alt="Hotel Interior"
           />
+
         </div>
       </section>
 
       {/* FOOTER */}
       <footer id="contact">
+
         <div>
           <h3>KAMRAN GUEST HOUSE</h3>
 
@@ -242,6 +252,7 @@ export default function Home() {
         <p className="copyright">
           © 2026 Kamran Guest House. All Rights Reserved.
         </p>
+
       </footer>
     </>
   );
