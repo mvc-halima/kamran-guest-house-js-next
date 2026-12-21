@@ -59,83 +59,74 @@ export default function Home() {
       </section>
 
       {/* ABOUT SECTION */}
-      
-{/* ABOUT SECTION */}
-<section className="about about-professional" id="about">
+      <section className="about about-professional" id="about">
+        <div className="about-container">
 
-  <div className="about-container">
+          {/* RECEPTION IMAGE */}
+          <div className="about-image">
+            <img
+              src="/Elegant%20Kamran%20Guest%20House%20Reception.png"
+              alt="Kamran Guest House reception"
+            />
+          </div>
 
-    {/* RECEPTION IMAGE */}
-    <div className="about-image">
-  <img
-   <img
-  src="/Elegant%20Kamran%20Guest%20House%20Reception.png"
-  alt="Kamran Guest House reception"
-/>
-</div>
+          {/* ABOUT INFORMATION */}
+          <div className="about-content">
+            <span className="about-label">
+              WELCOME TO KAMRAN GUEST HOUSE
+            </span>
 
-    {/* ABOUT INFORMATION */}
-    <div className="about-content">
+            <h2>A Warm Welcome Awaits You</h2>
 
-      <span className="about-label">
-        WELCOME TO KAMRAN GUEST HOUSE
-      </span>
+            <h4>COMFORT · CARE · HOSPITALITY</h4>
 
-      <h2>A Warm Welcome Awaits You</h2>
+            <p>
+              Welcome to Kamran Guest House, where comfort,
+              convenience and warm hospitality come together.
+            </p>
 
-      <h4>COMFORT · CARE · HOSPITALITY</h4>
+            <p>
+              Located in Mirpur, Azad Kashmir, Kamran Guest House
+              offers a welcoming environment for guests seeking
+              a comfortable and relaxing stay. We aim to provide
+              a pleasant accommodation experience with attention
+              to guest comfort and convenience.
+            </p>
 
-      <p>
-        Welcome to Kamran Guest House, where comfort,
-        convenience and warm hospitality come together.
-      </p>
+            <p>
+              Our focus is to make every visit welcoming,
+              comfortable and memorable.
+            </p>
 
-      <p>
-        Located in Mirpur, Azad Kashmir, Kamran Guest House
-        offers a welcoming environment for guests seeking
-        a comfortable and relaxing stay. We aim to provide
-        a pleasant accommodation experience with attention
-        to guest comfort and convenience.
-      </p>
+            <a href="/rooms" className="about-button">
+              Explore Our Rooms →
+            </a>
+          </div>
+        </div>
 
-      <p>
-        Our focus is to make every visit welcoming,
-        comfortable and memorable.
-      </p>
+        {/* GUEST HOUSE HIGHLIGHTS */}
+        <div className="about-highlights">
+          <div className="about-highlight">
+            <span>🛏️</span>
+            <p>Comfortable Rooms</p>
+          </div>
 
-      <a href="/rooms" className="about-button">
-        Explore Our Rooms →
-      </a>
+          <div className="about-highlight">
+            <span>♧</span>
+            <p>Guest Hospitality</p>
+          </div>
 
-    </div>
-  </div>
+          <div className="about-highlight">
+            <span>🛡️</span>
+            <p>Safe & Secure</p>
+          </div>
 
-  {/* HIGHLIGHTS */}
-  <div className="about-highlights">
-
-    <div className="about-highlight">
-      <span>🛏️</span>
-      <p>Comfortable Rooms</p>
-    </div>
-
-    <div className="about-highlight">
-      <span>♧</span>
-      <p>Guest Hospitality</p>
-    </div>
-
-    <div className="about-highlight">
-      <span>🛡️</span>
-      <p>Safe & Secure</p>
-    </div>
-
-    <div className="about-highlight">
-      <span>📍</span>
-      <p>Mirpur Location</p>
-    </div>
-
-  </div>
-
-</section>
+          <div className="about-highlight">
+            <span>📍</span>
+            <p>Mirpur Location</p>
+          </div>
+        </div>
+      </section>
 
       {/* FACILITIES SECTION */}
       <section className="facilities" id="facilities">
