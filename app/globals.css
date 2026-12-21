@@ -1252,5 +1252,11 @@ footer .copyright {
   }
 }
 
+/* REMOVE BLUE DECORATION BEHIND ABOUT IMAGE */
+.about-image::before {
+  display: none !important;
+}
+
+
 
 
