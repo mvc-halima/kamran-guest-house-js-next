@@ -1240,6 +1240,7 @@ footer .copyright {
   .about-content h2 {
     font-size: 34px;
   }
+  
 
   .about-highlights {
     grid-template-columns: repeat(2, 1fr);
@@ -1491,6 +1492,78 @@ footer .copyright {
     padding: 13px;
   }
 }
+
+/* COMPACT AND NEAT ROOM PICTURES */
+
+.room-pair {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: center;
+}
+
+.room-pair img {
+  width: 100%;
+  height: 245px;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 9px;
+  border: 1px solid #E2ECF4;
+  box-shadow: 0 3px 12px rgba(23, 59, 94, 0.07);
+}
+
+/* READY TO PLAN YOUR STAY */
+
+.rooms-booking {
+  background: #F5F9FD;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.rooms-booking h2 {
+  color: #173B5E;
+  font-family: "Playfair Display", serif;
+}
+
+.rooms-booking .book-button {
+  display: inline-block;
+  background: #168BD2;
+  color: #FFFFFF;
+  padding: 13px 30px;
+  border-radius: 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #168BD2;
+  transition: all 0.3s ease;
+}
+
+.rooms-booking .book-button:hover {
+  background: #126FA9;
+  border-color: #126FA9;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(22, 139, 210, 0.2);
+}
+
+/* RESPONSIVE PICTURE SIZE */
+
+@media (max-width: 650px) {
+  .room-pair {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 12px;
+  }
+
+  .room-pair img {
+    height: 230px;
+  }
+}
+
 
 
 
