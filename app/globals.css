@@ -1407,6 +1407,90 @@ footer .copyright {
     grid-template-columns: 1fr;
   }
 }
+/* PREMIUM COMPACT FACILITIES CARDS */
+
+.facilities-professional {
+  padding: 65px 7% !important;
+}
+
+.facilities-heading {
+  margin-bottom: 30px;
+}
+
+.facilities-professional .facility-list {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.facilities-professional .facility-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 90px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid #E2ECF4;
+  border-radius: 8px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(23, 59, 94, 0.03);
+  transition: all 0.25s ease;
+}
+
+.facilities-professional .facility-card:hover {
+  border-color: #168BD2;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(23, 59, 94, 0.08);
+}
+
+.facilities-professional .facility-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  border-radius: 8px;
+  background: #EAF5FF;
+  font-size: 20px;
+}
+
+.facilities-professional .facility-card h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #173B5E;
+}
+
+.facilities-professional .facility-card p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  color: #647589;
+}
+
+@media (max-width: 850px) {
+  .facilities-professional .facility-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .facilities-professional {
+    padding: 50px 5% !important;
+  }
+
+  .facilities-professional .facility-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .facilities-professional .facility-card {
+    min-height: 78px;
+    padding: 13px;
+  }
+}
 
 
 
