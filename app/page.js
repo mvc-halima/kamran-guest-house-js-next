@@ -134,47 +134,59 @@ export default function Home() {
       </section>
 
       {/* FACILITIES SECTION */}
-      <section className="facilities" id="facilities">
-        <p className="section-label">WHAT WE OFFER</p>
+     
+{/* PROFESSIONAL FACILITIES SECTION */}
+<section className="facilities facilities-professional" id="facilities">
 
-        <h2>Our Facilities</h2>
+  <div className="facilities-heading">
+    <span>COMFORT & CONVENIENCE</span>
+    <h2>Facilities & Services</h2>
+    <p>
+      Everything you need for a comfortable and relaxing stay
+      at Kamran Guest House.
+    </p>
+  </div>
 
-        <p>Everything you need for a comfortable stay.</p>
+  <div className="facility-list">
 
-        <div className="facility-list">
+    <div className="facility-card">
+      <div className="facility-icon">📶</div>
+      <h3>Free Wi-Fi</h3>
+      <p>Stay connected throughout your visit.</p>
+    </div>
 
-          <div>
-            <h3>Free Wi-Fi</h3>
-            <p>Stay connected throughout your visit.</p>
-          </div>
+    <div className="facility-card">
+      <div className="facility-icon">🚗</div>
+      <h3>Parking</h3>
+      <p>Convenient parking for our guests.</p>
+    </div>
 
-          <div>
-            <h3>Parking</h3>
-            <p>Convenient parking for guests.</p>
-          </div>
+    <div className="facility-card">
+      <div className="facility-icon">❄️</div>
+      <h3>Air Conditioning</h3>
+      <p>Relax in a comfortable indoor environment.</p>
+    </div>
 
-          <div>
-            <h3>Air Conditioning</h3>
-            <p>Relax in a comfortable environment.</p>
-          </div>
+    <div className="facility-card">
+      <div className="facility-icon">🛎️</div>
+      <h3>Room Service</h3>
+      <p>Enjoy convenient service during your stay.</p>
+    </div>
 
-          <div>
-            <h3>Room Service</h3>
-            <p>Enjoy convenient service during your stay.</p>
-          </div>
+    <div className="facility-card">
+      <div className="facility-icon">🛡️</div>
+      <h3>Security</h3>
+      <p>A welcoming and secure environment.</p>
+    </div>
 
-          <div>
-            <h3>Security</h3>
-            <p>A welcoming and secure environment.</p>
-          </div>
+    <div className="facility-card">
+      <div className="facility-icon">📺</div>
+      <h3>Smart Entertainment</h3>
+      <p>Enjoy entertainment in your room.</p>
+    </div>
 
-          <div>
-            <h3>Smart Entertainment</h3>
-            <p>Enjoy entertainment in your room.</p>
-          </div>
-
-        </div>
-      </section>
+  </div>
+</section>
 
       {/* GALLERY SECTION */}
       <section className="gallery" id="gallery">
