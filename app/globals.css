@@ -1257,6 +1257,112 @@ footer .copyright {
   display: none !important;
 }
 
+/* PROFESSIONAL FACILITIES SECTION */
+
+.facilities-professional {
+  background: #F1F8FF;
+  padding: 90px 7% !important;
+}
+
+.facilities-heading {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.facilities-heading span {
+  color: #168BD2;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.facilities-heading h2 {
+  color: #173B5E;
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.facilities-heading p {
+  color: #526273;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.facilities-professional .facility-list {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+.facilities-professional .facility-card {
+  background: #FFFFFF;
+  border: 1px solid #DFECF7;
+  border-radius: 12px;
+  padding: 35px 22px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.facilities-professional .facility-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(23, 59, 94, 0.10);
+}
+
+.facilities-professional .facility-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EAF5FF;
+  border-radius: 50%;
+  font-size: 29px;
+}
+
+.facilities-professional .facility-card h3 {
+  color: #173B5E;
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.facilities-professional .facility-card p {
+  color: #647589;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+  .facilities-professional .facility-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .facilities-professional {
+    padding: 60px 5% !important;
+  }
+
+  .facilities-heading h2 {
+    font-size: 32px;
+  }
+
+  .facilities-professional .facility-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .facilities-professional .facility-card {
+    padding: 28px 18px;
+  }
+}
+
+
 
 
 
