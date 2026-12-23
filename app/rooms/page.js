@@ -8,8 +8,8 @@ export default function Rooms() {
         <span>COMFORT & HOSPITALITY</span>
         <h1>Our Rooms</h1>
         <p>
-          Find the perfect space for your stay at
-          Kamran Guest House.
+          Discover comfortable accommodation and
+          enjoy a relaxing stay at Kamran Guest House.
         </p>
       </section>
 
@@ -19,14 +19,21 @@ export default function Rooms() {
           <span>COMFORTABLE ACCOMMODATION</span>
           <h2>2-Seater Room</h2>
           <p>
-            A comfortable and welcoming room, thoughtfully
-            arranged for two guests.
+            Enjoy a peaceful and comfortable stay in our
+            thoughtfully arranged twin-bed room, complete
+            with essential furniture and amenities.
           </p>
         </div>
 
         <div className="room-pair">
-          <img src="/DSC_8699.JPG" alt="2-seater room at Kamran Guest House" />
-          <img src="/DSC_8688.JPG" alt="Interior of 2-seater room" />
+          <img
+            src="/DSC_8687.JPG"
+            alt="2-seater room at Kamran Guest House"
+          />
+          <img
+            src="/DSC_8686%20(1).JPG"
+            alt="2-seater guest room interior"
+          />
         </div>
 
         <div className="room-details">
@@ -46,14 +53,21 @@ export default function Rooms() {
           <span>SPACIOUS & RELAXING</span>
           <h2>3-Seater Room</h2>
           <p>
-            A spacious accommodation option with a master bed
-            and two single beds, ideal for a comfortable group stay.
+            Experience extra space and comfort with a
+            master bed and two single beds, ideal for
+            families and small groups.
           </p>
         </div>
 
         <div className="room-pair">
-          <img src="/DSC_8687.JPG" alt="3-seater room at Kamran Guest House" />
-          <img src="/DSC_8686%20(1).JPG" alt="Interior of 3-seater room" />
+          <img
+            src="/DSC_8699.JPG"
+            alt="3-seater room at Kamran Guest House"
+          />
+          <img
+            src="/DSC_8688.JPG"
+            alt="3-seater guest room interior"
+          />
         </div>
 
         <div className="room-details">
@@ -72,9 +86,10 @@ export default function Rooms() {
       <section className="rooms-booking">
         <h2>Ready to Plan Your Stay?</h2>
         <p>
-          Choose your room and enjoy a comfortable stay
-          at Kamran Guest House.
+          Choose your preferred room and experience
+          comfort and warm hospitality at Kamran Guest House.
         </p>
+
         <a href="/booking" className="book-button">
           Book Your Stay
         </a>
