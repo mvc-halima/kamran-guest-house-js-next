@@ -2089,13 +2089,17 @@ html {
 
 /* SLIDESHOW CONTAINER */
 
-.rooms-hero-slideshow {
+/* SLIDESHOW CONTAINER */
+
+.rooms-page .rooms-hero-slideshow {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
   overflow: hidden !important;
+  background: url("/DSC_8687.JPG") center / cover no-repeat;
 }
+/* INDIVIDUAL SLIDES */
 
 /* INDIVIDUAL SLIDES */
 
@@ -2105,7 +2109,7 @@ html {
   width: 100% !important;
   height: 100% !important;
   opacity: 0;
-  animation: roomImageSlideshow 20s infinite;
+  animation: roomsSmoothSlideshow 20s infinite;
   animation-timing-function: ease-in-out;
   will-change: opacity;
 }
@@ -2123,42 +2127,20 @@ html {
 
 /* FOUR SLIDE TIMINGS */
 
-.rooms-page .rooms-slide-1 {
-  animation-delay: 0s;
+.rooms-page .rooms-slide-1 { animation-delay: 0s; }
+.rooms-page .rooms-slide-2 { animation-delay: 5s; }
+.rooms-page .rooms-slide-3 { animation-delay: 10s; }
+.rooms-page .rooms-slide-4 { animation-delay: 15s; }
+
+/* SMOOTH AUTOMATIC FADE */
+
+@keyframes roomsSmoothSlideshow {
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  22% { opacity: 1; }
+  27% { opacity: 0; }
+  100% { opacity: 0; }
 }
-
-.rooms-page .rooms-slide-2 {
-  animation-delay: 5s;
-}
-
-.rooms-page .rooms-slide-3 {
-  animation-delay: 10s;
-}
-
-.rooms-page .rooms-slide-4 {
-  animation-delay: 15s;
-}
-
-/* AUTOMATIC FADE ANIMATION */
-
-@keyframes roomImageSlideshow {
-  0% {
-    opacity: 1;
-  }
-
-  20% {
-    opacity: 1;
-  }
-
-  25% {
-    opacity: 0;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
 /* HERO OVERLAY */
 
 .rooms-hero-overlay {
