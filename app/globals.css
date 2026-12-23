@@ -1983,6 +1983,80 @@ html {
   }
 }
 
+/* FIX ROOMS HERO IMAGE OVERFLOW */
+
+.rooms-page .rooms-hero.rooms-hero-full {
+  position: relative !important;
+  width: 100% !important;
+  height: 650px !important;
+  min-height: 550px !important;
+  max-height: 750px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.rooms-page .rooms-hero-slideshow {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.rooms-page .rooms-hero-slide {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.rooms-page .rooms-hero-slide img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.rooms-page .rooms-hero-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none;
+}
+
+.rooms-page .rooms-hero-content {
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.rooms-page .rooms-hero-bottom {
+  position: absolute !important;
+  z-index: 3 !important;
+}
+
+@media (max-width: 600px) {
+  .rooms-page .rooms-hero.rooms-hero-full {
+    height: 600px !important;
+    min-height: 500px !important;
+  }
+}
+
+
 
 
 
