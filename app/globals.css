@@ -1899,6 +1899,91 @@ footer .copyright {
   }
 }
 
+/* OCCUPANCY OPTIONS IN ROOMS HERO */
+
+.occupancy-options {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin: 35px auto 10px;
+}
+
+.occupancy-option {
+  width: 190px;
+  min-height: 135px;
+  padding: 18px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 9px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.occupancy-option:hover {
+  background: #EAF5FF;
+  border-color: #168BD2;
+  transform: translateY(-5px);
+}
+
+.occupancy-icon {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.occupancy-label {
+  color: #173B5E;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.occupancy-arrow {
+  color: #168BD2;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* SMOOTH SCROLL TO ROOM SECTIONS */
+
+html {
+  scroll-behavior: smooth;
+}
+
+#two-occupancy,
+#three-occupancy {
+  scroll-margin-top: 30px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .occupancy-options {
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .occupancy-option {
+    width: 145px;
+    min-height: 120px;
+    padding: 13px 8px;
+  }
+
+  .occupancy-label {
+    font-size: 16px;
+  }
+
+  .occupancy-icon {
+    font-size: 25px;
+  }
+}
+
+
 
 
 
