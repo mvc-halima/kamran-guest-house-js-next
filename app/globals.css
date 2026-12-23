@@ -1708,6 +1708,34 @@ footer .copyright {
     height: 270px !important;
   }
 }
+  
+/* MATCH ROOMS PAGE WITH BOOK YOUR STAY BLUE */
+
+.rooms-page {
+  color: #168BD2;
+}
+
+.room-type-heading h2,
+.room-details h3,
+.rooms-booking h2 {
+  color: #168BD2 !important;
+}
+
+.room-features span {
+  color: #168BD2 !important;
+  border-color: #D8EAF8;
+}
+
+.room-type-heading p,
+.rooms-booking p {
+  color: #647589;
+}
+
+.rooms-booking > span,
+.room-type-heading span {
+  color: #168BD2;
+}
+
 
 /* MOBILE */
 
