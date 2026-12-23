@@ -16,7 +16,7 @@ export default function Rooms() {
   return (
     <main className="rooms-page">
 
-      {/* FULL-WIDTH ROOMS HERO */}
+      {/* ROOMS HERO WITH FOUR IMAGE SLIDESHOW */}
       <section className="rooms-hero rooms-hero-full">
 
         <div className="rooms-hero-slideshow">
@@ -61,7 +61,6 @@ export default function Rooms() {
             </a>
 
           </div>
-
         </div>
 
         <div className="rooms-hero-bottom">
@@ -70,7 +69,7 @@ export default function Rooms() {
 
       </section>
 
-      {/* 2-SEATER ROOM - EXISTING SECTION */}
+      {/* 2-SEATER ROOM */}
       <section
         className="room-type-section"
         id="two-occupancy"
@@ -113,7 +112,7 @@ export default function Rooms() {
         </div>
       </section>
 
-      {/* 3-SEATER ROOM - EXISTING SECTION */}
+      {/* 3-SEATER ROOM */}
       <section
         className="room-type-section room-type-alternate"
         id="three-occupancy"
@@ -155,7 +154,7 @@ export default function Rooms() {
         </div>
       </section>
 
-      {/* BOOKING CTA */}
+      {/* BOOKING SECTION */}
       <section className="rooms-booking">
         <span>YOUR COMFORTABLE STAY AWAITS</span>
 
@@ -171,7 +170,7 @@ export default function Rooms() {
         </a>
       </section>
 
-      {/* FULL IMAGE POPUP */}
+      {/* FULL-SIZE IMAGE POPUP */}
       {selectedImage && (
         <div
           className="room-image-popup"
