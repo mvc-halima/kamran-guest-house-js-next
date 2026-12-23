@@ -1,5 +1,10 @@
+"use client";
+
+import { useState } from "react";
 
 export default function Rooms() {
+  const [selectedImage, setSelectedImage] = useState(null);
+
   return (
     <main className="rooms-page">
 
@@ -29,10 +34,15 @@ export default function Rooms() {
           <img
             src="/DSC_8687.JPG"
             alt="2-seater room at Kamran Guest House"
+            onClick={() => setSelectedImage("/DSC_8687.JPG")}
           />
+
           <img
             src="/DSC_8686%20(1).JPG"
             alt="2-seater guest room interior"
+            onClick={() =>
+              setSelectedImage("/DSC_8686%20(1).JPG")
+            }
           />
         </div>
 
@@ -63,10 +73,13 @@ export default function Rooms() {
           <img
             src="/DSC_8699.JPG"
             alt="3-seater room at Kamran Guest House"
+            onClick={() => setSelectedImage("/DSC_8699.JPG")}
           />
+
           <img
             src="/DSC_8688.JPG"
             alt="3-seater guest room interior"
+            onClick={() => setSelectedImage("/DSC_8688.JPG")}
           />
         </div>
 
@@ -94,6 +107,28 @@ export default function Rooms() {
           Book Your Stay
         </a>
       </section>
+
+      {/* FULL IMAGE POPUP */}
+      {selectedImage && (
+        <div
+          className="room-image-popup"
+          onClick={() => setSelectedImage(null)}
+        >
+          <button
+            className="room-popup-close"
+            onClick={() => setSelectedImage(null)}
+            aria-label="Close image"
+          >
+            &times;
+          </button>
+
+          <img
+            src={selectedImage}
+            alt="Full room view"
+            onClick={(event) => event.stopPropagation()}
+          />
+        </div>
+      )}
 
     </main>
   );
