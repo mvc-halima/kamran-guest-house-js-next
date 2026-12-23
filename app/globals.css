@@ -2056,6 +2056,534 @@ html {
   }
 }
 
+/* ======================================
+   KAMRAN GUEST HOUSE - ROOMS PAGE
+====================================== */
+
+.rooms-page {
+  width: 100%;
+  background: #ffffff;
+  color: #173B5E;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ======================================
+   ROOMS HERO
+====================================== */
+
+.rooms-page .rooms-hero-full {
+  position: relative !important;
+  width: 100% !important;
+  height: 82vh !important;
+  min-height: 550px !important;
+  max-height: 780px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #173B5E;
+  text-align: center;
+}
+
+/* SLIDESHOW CONTAINER */
+
+.rooms-hero-slideshow {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+/* INDIVIDUAL SLIDES */
+
+.rooms-page .rooms-hero-slide {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  animation: roomImageSlideshow 20s infinite;
+  animation-timing-function: ease-in-out;
+  will-change: opacity;
+}
+
+.rooms-page .rooms-hero-slide img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* FOUR SLIDE TIMINGS */
+
+.rooms-page .rooms-slide-1 {
+  animation-delay: 0s;
+}
+
+.rooms-page .rooms-slide-2 {
+  animation-delay: 5s;
+}
+
+.rooms-page .rooms-slide-3 {
+  animation-delay: 10s;
+}
+
+.rooms-page .rooms-slide-4 {
+  animation-delay: 15s;
+}
+
+/* AUTOMATIC FADE ANIMATION */
+
+@keyframes roomImageSlideshow {
+  0% {
+    opacity: 1;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* HERO OVERLAY */
+
+.rooms-hero-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2;
+  background: linear-gradient(
+    rgba(10, 28, 45, 0.45),
+    rgba(10, 28, 45, 0.62)
+  );
+  pointer-events: none;
+}
+
+/* HERO CONTENT */
+
+.rooms-hero-content {
+  position: relative !important;
+  z-index: 3;
+  width: 90%;
+  max-width: 850px;
+  margin: auto;
+  padding: 25px 15px;
+}
+
+.rooms-hero-content > span {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.rooms-hero-content h1 {
+  color: #ffffff !important;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.rooms-hero-content p {
+  max-width: 620px;
+  margin: 0 auto 20px;
+  color: #ffffff !important;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ======================================
+   OCCUPANCY OPTIONS
+====================================== */
+
+.occupancy-options {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin: 28px auto 5px;
+}
+
+.occupancy-option {
+  width: 190px;
+  min-height: 135px;
+  padding: 18px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #ffffff;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.occupancy-option:hover {
+  background: #EAF5FF;
+  border-color: #168BD2;
+  transform: translateY(-5px);
+}
+
+.occupancy-icon {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.occupancy-label {
+  color: #173B5E;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.occupancy-arrow {
+  color: #168BD2;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* HERO BOTTOM TEXT */
+
+.rooms-hero-bottom {
+  position: absolute;
+  z-index: 3;
+  bottom: 22px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.rooms-hero-bottom span {
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* ======================================
+   ROOM SECTIONS
+====================================== */
+
+.room-type-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 55px 45px !important;
+}
+
+.room-type-alternate {
+  max-width: none;
+  background: #F5F9FD;
+  padding: 55px max(45px, calc((100% - 1110px) / 2)) !important;
+}
+
+.room-type-heading {
+  text-align: center;
+  margin-bottom: 30px !important;
+}
+
+.room-type-heading > span {
+  color: #168BD2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.room-type-heading h2 {
+  color: #168BD2 !important;
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  margin: 10px 0;
+}
+
+.room-type-heading p {
+  max-width: 650px;
+  margin: auto;
+  color: #647589;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ROOM PICTURES */
+
+.room-pair {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px !important;
+}
+
+.room-pair img {
+  display: block;
+  width: 100% !important;
+  height: 470px !important;
+  object-fit: cover !important;
+  object-position: center;
+  border-radius: 8px;
+  border: 1px solid #E2ECF4;
+  box-shadow: 0 5px 18px rgba(23, 59, 94, 0.09);
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+
+.room-pair img:hover {
+  transform: translateY(-5px);
+}
+
+/* ROOM FEATURES */
+
+.room-details {
+  text-align: center;
+  margin-top: 28px !important;
+}
+
+.room-details h3 {
+  color: #168BD2 !important;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  margin-bottom: 16px;
+}
+
+.room-features {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.room-features span {
+  background: #EAF5FF;
+  border: 1px solid #D8EAF8;
+  color: #168BD2 !important;
+  border-radius: 5px;
+  padding: 10px 17px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ======================================
+   BOOKING SECTION
+====================================== */
+
+.rooms-booking {
+  background: #F5F9FD !important;
+  text-align: center;
+  padding: 65px 20px !important;
+}
+
+.rooms-booking > span {
+  color: #168BD2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.rooms-booking h2 {
+  color: #168BD2 !important;
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.rooms-booking p {
+  max-width: 600px;
+  margin: 12px auto 25px;
+  color: #647589;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.rooms-booking .book-button {
+  display: inline-block;
+  background: #168BD2;
+  color: #ffffff;
+  padding: 14px 32px;
+  border: 1px solid #168BD2;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.rooms-booking .book-button:hover {
+  background: #126FA9;
+  transform: translateY(-3px);
+}
+
+/* ======================================
+   FULL IMAGE POPUP
+====================================== */
+
+.room-image-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+}
+
+.room-image-popup img {
+  max-width: 95%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.room-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 25px;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  font-size: 45px;
+  cursor: pointer;
+}
+
+/* ======================================
+   TABLET RESPONSIVE
+====================================== */
+
+@media (max-width: 800px) {
+  .rooms-page .rooms-hero-full {
+    height: 70vh !important;
+    min-height: 520px !important;
+  }
+
+  .room-pair {
+    gap: 15px !important;
+  }
+
+  .room-pair img {
+    height: 380px !important;
+  }
+
+  .room-type-section,
+  .room-type-alternate {
+    padding: 45px 25px !important;
+  }
+}
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media (max-width: 600px) {
+  .rooms-page .rooms-hero-full {
+    height: 650px !important;
+    min-height: 600px !important;
+  }
+
+  .rooms-hero-content {
+    width: 95%;
+  }
+
+  .rooms-hero-content h1 {
+    font-size: 39px;
+  }
+
+  .rooms-hero-content p {
+    font-size: 14px;
+  }
+
+  .occupancy-options {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .occupancy-option {
+    width: 145px;
+    min-height: 120px;
+    padding: 13px 8px;
+  }
+
+  .occupancy-label {
+    font-size: 16px;
+  }
+
+  .occupancy-icon {
+    font-size: 25px;
+  }
+
+  .room-type-section,
+  .room-type-alternate {
+    padding: 40px 18px !important;
+  }
+
+  .room-type-heading h2 {
+    font-size: 31px;
+  }
+
+  .room-pair {
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+  }
+
+  .room-pair img {
+    height: 400px !important;
+  }
+
+  .room-features {
+    gap: 8px;
+  }
+
+  .room-features span {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .rooms-booking h2 {
+    font-size: 29px;
+  }
+
+  .room-image-popup img {
+    max-width: 100%;
+    max-height: 85vh;
+  }
+
+  .room-popup-close {
+    top: 8px;
+    right: 15px;
+  }
+}
+
+/* SMOOTH OCCUPANCY NAVIGATION */
+
+html {
+  scroll-behavior: smooth;
+}
+
+#two-occupancy,
+#three-occupancy {
+  scroll-margin-top: 30px;
+}
+
+
 
 
 
