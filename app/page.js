@@ -32,7 +32,7 @@ export default function Home() {
 
           <img
             className="hero-slide slide-two"
-            src="/DSC_8700.JPG"
+            src= "/DSC_8700.webp",
             alt="Kamran Guest House interior"
           />
 
