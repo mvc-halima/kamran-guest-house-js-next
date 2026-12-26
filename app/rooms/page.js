@@ -5,7 +5,7 @@ import { useState } from "react";
 
 const roomImages = [
   "/DSC_8687.webp",
-  "/DSC_8686%20(1).JPG",
+  "/DSC_8686.webp",
   "/DSC_8699.webp",
   "/DSC_8688.webp",
 ];
@@ -86,13 +86,13 @@ export default function Rooms() {
 
         <div className="room-pair">
           <img
-            src="/DSC_8687.JPG"
+            src="/DSC_8687.webp"
             alt="2-seater room at Kamran Guest House"
             onClick={() => setSelectedImage("/DSC_8687.JPG")}
           />
 
           <img
-            src="/DSC_8686%20(1).JPG"
+            src="/DSC_8686.webp"
             alt="2-seater guest room interior"
             onClick={() =>
               setSelectedImage("/DSC_8686%20(1).JPG")
@@ -129,13 +129,13 @@ export default function Rooms() {
 
         <div className="room-pair">
           <img
-            src="/DSC_8699.JPG"
+            src="/DSC_8699.webp"
             alt="3-seater room at Kamran Guest House"
             onClick={() => setSelectedImage("/DSC_8699.JPG")}
           />
 
           <img
-            src="/DSC_8688.JPG"
+            src="/DSC_8688.webp"
             alt="3-seater guest room interior"
             onClick={() => setSelectedImage("/DSC_8688.JPG")}
           />
