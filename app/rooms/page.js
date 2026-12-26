@@ -4,10 +4,10 @@
 import { useState } from "react";
 
 const roomImages = [
-  "/DSC_8687.JPG",
+  "/DSC_8687.webp",
   "/DSC_8686%20(1).JPG",
-  "/DSC_8699.JPG",
-  "/DSC_8688.JPG",
+  "/DSC_8699.webp",
+  "/DSC_8688.webp",
 ];
 
 export default function Rooms() {
