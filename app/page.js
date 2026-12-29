@@ -26,19 +26,19 @@ export default function Home() {
         <div className="hero-slideshow">
           <img
             className="hero-slide slide-one"
-            src= "/DSC_8685.webp",
+            src= "/DSC_8685.webp"
             alt="Kamran Guest House room"
           />
 
           <img
             className="hero-slide slide-two"
-            src= "/DSC_8700.webp",
+            src= "/DSC_8700.webp"
             alt="Kamran Guest House interior"
           />
 
           <img
             className="hero-slide slide-three"
-            src="/DSC_8708.webp",
+            src="/DSC_8708.webp"
             alt="Kamran Guest House accommodation"
           />
         </div>
