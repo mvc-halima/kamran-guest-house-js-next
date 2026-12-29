@@ -12,7 +12,7 @@ export default function Home() {
           <a href="#home">Home</a>
           <a href="#about">About Us</a>
           <a href="/rooms">Our Rooms</a>
-          <a href="#gallery">Gallery</a>
+          <a href="/explore">Explore Every Corner</a>
           <a href="#contact">Contact</a>
         </nav>
 
@@ -26,13 +26,13 @@ export default function Home() {
         <div className="hero-slideshow">
           <img
             className="hero-slide slide-one"
-            src= "/DSC_8685.webp"
+            src="/DSC_8685 .webp"
             alt="Kamran Guest House room"
           />
 
           <img
             className="hero-slide slide-two"
-            src= "/DSC_8700.webp"
+            src="/DSC_8700 .webp"
             alt="Kamran Guest House interior"
           />
 
@@ -45,11 +45,13 @@ export default function Home() {
 
         <div className="hero-content">
           <h1>
-            Experience Comfort <br />& Hospitality
+            Experience Comfort <br />
+            & Hospitality
           </h1>
 
           <p>
-            Enjoy a comfortable and relaxing stay in the heart of Mirpur, AJK.
+            Enjoy a comfortable and relaxing stay in the heart
+            of Mirpur, AJK.
           </p>
 
           <a href="/rooms" className="book-button">
@@ -59,8 +61,10 @@ export default function Home() {
       </section>
 
       {/* ABOUT SECTION */}
-      <section className="about about-professional" id="about">
-
+      <section
+        className="about about-professional"
+        id="about"
+      >
         <div className="about-container">
 
           {/* RECEPTION IMAGE */}
@@ -73,7 +77,6 @@ export default function Home() {
 
           {/* ABOUT INFORMATION */}
           <div className="about-content">
-
             <span className="about-label">
               WELCOME TO KAMRAN GUEST HOUSE
             </span>
@@ -103,7 +106,6 @@ export default function Home() {
             <a href="/rooms" className="about-button">
               Explore Our Rooms →
             </a>
-
           </div>
         </div>
 
@@ -134,60 +136,61 @@ export default function Home() {
       </section>
 
       {/* FACILITIES SECTION */}
-     
-{/* PROFESSIONAL FACILITIES SECTION */}
-<section className="facilities facilities-professional" id="facilities">
+      <section
+        className="facilities facilities-professional"
+        id="facilities"
+      >
+        <div className="facilities-heading">
+          <span>COMFORT & CONVENIENCE</span>
 
-  <div className="facilities-heading">
-    <span>COMFORT & CONVENIENCE</span>
-    <h2>Facilities & Services</h2>
-    <p>
-      Everything you need for a comfortable and relaxing stay
-      at Kamran Guest House.
-    </p>
-  </div>
+          <h2>Facilities & Services</h2>
 
-  <div className="facility-list">
+          <p>
+            Everything you need for a comfortable and relaxing stay
+            at Kamran Guest House.
+          </p>
+        </div>
 
-    <div className="facility-card">
-      <div className="facility-icon">📶</div>
-      <h3>Free Wi-Fi</h3>
-      <p>Stay connected throughout your visit.</p>
-    </div>
+        <div className="facility-list">
 
-    <div className="facility-card">
-      <div className="facility-icon">🚗</div>
-      <h3>Parking</h3>
-      <p>Convenient parking for our guests.</p>
-    </div>
+          <div className="facility-card">
+            <div className="facility-icon">📶</div>
+            <h3>Free Wi-Fi</h3>
+            <p>Stay connected throughout your visit.</p>
+          </div>
 
-    <div className="facility-card">
-      <div className="facility-icon">❄️</div>
-      <h3>Air Conditioning</h3>
-      <p>Relax in a comfortable indoor environment.</p>
-    </div>
+          <div className="facility-card">
+            <div className="facility-icon">🚗</div>
+            <h3>Parking</h3>
+            <p>Convenient parking for our guests.</p>
+          </div>
 
-    <div className="facility-card">
-      <div className="facility-icon">🛎️</div>
-      <h3>Room Service</h3>
-      <p>Enjoy convenient service during your stay.</p>
-    </div>
+          <div className="facility-card">
+            <div className="facility-icon">❄️</div>
+            <h3>Air Conditioning</h3>
+            <p>Relax in a comfortable indoor environment.</p>
+          </div>
 
-    <div className="facility-card">
-      <div className="facility-icon">🛡️</div>
-      <h3>Security</h3>
-      <p>A welcoming and secure environment.</p>
-    </div>
+          <div className="facility-card">
+            <div className="facility-icon">🛎️</div>
+            <h3>Room Service</h3>
+            <p>Enjoy convenient service during your stay.</p>
+          </div>
 
-    <div className="facility-card">
-      <div className="facility-icon">📺</div>
-      <h3>Smart Entertainment</h3>
-      <p>Enjoy entertainment in your room.</p>
-    </div>
+          <div className="facility-card">
+            <div className="facility-icon">🛡️</div>
+            <h3>Security</h3>
+            <p>A welcoming and secure environment.</p>
+          </div>
 
-  </div>
-</section>
+          <div className="facility-card">
+            <div className="facility-icon">📺</div>
+            <h3>Smart Entertainment</h3>
+            <p>Enjoy entertainment in your room.</p>
+          </div>
 
+        </div>
+      </section>
 
       {/* FOOTER */}
       <footer id="contact">
@@ -196,8 +199,8 @@ export default function Home() {
           <h3>KAMRAN GUEST HOUSE</h3>
 
           <p>
-            Experience comfort, hospitality and relaxation in the heart
-            of Mirpur, AJK.
+            Experience comfort, hospitality and relaxation
+            in the heart of Mirpur, AJK.
           </p>
         </div>
 
@@ -207,7 +210,7 @@ export default function Home() {
           <a href="#home">Home</a>
           <a href="/rooms">Our Rooms</a>
           <a href="#about">About Us</a>
-          <a href="#gallery">Gallery</a>
+          <a href="/explore">Explore Every Corner</a>
           <a href="#facilities">Facilities</a>
         </div>
 
