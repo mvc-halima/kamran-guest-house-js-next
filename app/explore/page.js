@@ -123,6 +123,14 @@ export default function ExplorePage() {
           (video) => video.category === activeCategory
         );
 
+  const handleCategoryClick = (category) => {
+    setActiveCategory(category);
+
+    document
+      .getElementById("explore-gallery")
+      ?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <main className="explore-page">
 
@@ -155,6 +163,7 @@ export default function ExplorePage() {
         <div className="explore-hero-overlay"></div>
 
         <div className="explore-hero-content">
+
           <span className="explore-eyebrow">
             EXPERIENCE KAMRAN GUEST HOUSE
           </span>
@@ -169,9 +178,28 @@ export default function ExplorePage() {
             surroundings through a closer look at our property.
           </p>
 
-          <a href="#explore-gallery" className="explore-hero-button">
-            Discover Our Property
-          </a>
+          {/* HERO BUTTONS */}
+
+          <div className="explore-hero-actions">
+
+            <a
+              href="#explore-gallery"
+              className="explore-hero-button"
+            >
+              Discover Our Property
+            </a>
+
+            <a
+              href="/"
+              className="explore-home-icon"
+              aria-label="Go to Home"
+              title="Go to Home"
+            >
+              <span>⌂</span>
+            </a>
+
+          </div>
+
         </div>
 
         <div className="hero-slide-indicators">
@@ -187,21 +215,7 @@ export default function ExplorePage() {
 
       </section>
 
-      {/* INTRODUCTION */}
-
-      <section className="explore-intro">
-        <span className="section-label">TAKE A CLOSER LOOK</span>
-
-        <h2>Every Space Has a Story</h2>
-
-        <p>
-          From comfortable rooms to welcoming spaces, explore
-          everything that makes Kamran Guest House a pleasant
-          place to stay.
-        </p>
-      </section>
-
-      {/* CATEGORY ICONS */}
+      {/* CATEGORY ICONS - DIRECTLY BELOW HERO */}
 
       <section className="explore-categories">
 
@@ -209,7 +223,7 @@ export default function ExplorePage() {
           className={`category-item ${
             activeCategory === "All" ? "active" : ""
           }`}
-          onClick={() => setActiveCategory("All")}
+          onClick={() => handleCategoryClick("All")}
         >
           <span className="category-icon">✦</span>
           <span>All Videos</span>
@@ -221,13 +235,7 @@ export default function ExplorePage() {
             className={`category-item ${
               activeCategory === category.name ? "active" : ""
             }`}
-            onClick={() => {
-              setActiveCategory(category.name);
-
-              document
-                .getElementById("explore-gallery")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
+            onClick={() => handleCategoryClick(category.name)}
           >
             <span className="category-icon">
               {category.icon}
@@ -241,10 +249,16 @@ export default function ExplorePage() {
 
       {/* VIDEO GALLERY */}
 
-      <section className="explore-gallery" id="explore-gallery">
+      <section
+        className="explore-gallery"
+        id="explore-gallery"
+      >
 
         <div className="gallery-heading">
-          <span className="section-label">EXPLORE OUR PROPERTY</span>
+
+          <span className="section-label">
+            EXPLORE OUR PROPERTY
+          </span>
 
           <h2>
             {activeCategory === "All"
@@ -255,12 +269,16 @@ export default function ExplorePage() {
           <p>
             Select a video to enjoy a closer view of our guest house.
           </p>
+
         </div>
 
         <div className="explore-video-grid">
 
           {filteredVideos.map((video) => (
-            <article className="explore-video-card" key={video.id}>
+            <article
+              className="explore-video-card"
+              key={video.id}
+            >
 
               <button
                 className="video-thumbnail"
@@ -274,10 +292,14 @@ export default function ExplorePage() {
                   preload="metadata"
                 />
 
-                <span className="video-play-button">▶</span>
+                <span className="video-play-button">
+                  ▶
+                </span>
+
               </button>
 
               <div className="video-card-content">
+
                 <span className="video-card-category">
                   {video.icon} {video.category}
                 </span>
@@ -292,6 +314,7 @@ export default function ExplorePage() {
                 >
                   Watch Video <span>→</span>
                 </button>
+
               </div>
 
             </article>
@@ -304,7 +327,10 @@ export default function ExplorePage() {
       {/* BOOKING SECTION */}
 
       <section className="explore-cta">
-        <span className="section-label">YOUR STAY STARTS HERE</span>
+
+        <span className="section-label">
+          YOUR STAY STARTS HERE
+        </span>
 
         <h2>Experience Our Hospitality</h2>
 
@@ -316,6 +342,7 @@ export default function ExplorePage() {
         <a href="/booking" className="explore-cta-button">
           Book Your Stay
         </a>
+
       </section>
 
       {/* FULL VIDEO POPUP */}
@@ -325,6 +352,7 @@ export default function ExplorePage() {
           className="video-modal"
           onClick={() => setSelectedVideo(null)}
         >
+
           <div
             className="video-modal-content"
             onClick={(event) => event.stopPropagation()}
@@ -352,6 +380,7 @@ export default function ExplorePage() {
             <p>{selectedVideo.description}</p>
 
           </div>
+
         </div>
       )}
 
@@ -366,20 +395,23 @@ export default function ExplorePage() {
           font-family: 'DM Sans', sans-serif;
         }
 
+        /* HERO SECTION */
+
         .explore-hero {
           position: relative;
-          height: 610px;
-          min-height: 500px;
+          height: 560px;
+          min-height: 480px;
+          padding: 0 !important;
           overflow: hidden;
           isolation: isolate;
-          background: #2d6494;
+          background: #007ACC;
         }
 
         .explore-hero-videos {
           position: absolute;
           inset: 0;
           z-index: -2;
-          background: #2d6494;
+          background: #007ACC;
         }
 
         .explore-hero-video {
@@ -396,15 +428,17 @@ export default function ExplorePage() {
           opacity: 1;
         }
 
+        /* LIGHT BLUE TRANSPARENT OVERLAY */
+
         .explore-hero-overlay {
           position: absolute;
           inset: 0;
           z-index: -1;
           background: linear-gradient(
             90deg,
-            rgba(20, 45, 62, 0.76),
-            rgba(20, 45, 62, 0.42),
-            rgba(20, 45, 62, 0.20)
+            rgba(0, 122, 204, 0.55),
+            rgba(0, 122, 204, 0.30),
+            rgba(0, 122, 204, 0.12)
           );
         }
 
@@ -412,7 +446,7 @@ export default function ExplorePage() {
           position: relative;
           z-index: 1;
           max-width: 850px;
-          padding: 155px 8% 110px;
+          padding: 120px 8% 85px;
           color: white;
         }
 
@@ -423,14 +457,14 @@ export default function ExplorePage() {
           font-weight: 700;
           letter-spacing: 3px;
           color: #c49a5a;
-          margin-bottom: 18px;
+          margin-bottom: 15px;
         }
 
         .explore-hero-content h1 {
           font-family: 'Playfair Display', serif;
           font-size: clamp(44px, 6vw, 76px);
           line-height: 1.12;
-          margin: 0 0 22px;
+          margin: 0 0 18px;
           font-weight: 600;
         }
 
@@ -440,33 +474,73 @@ export default function ExplorePage() {
 
         .explore-hero-content p {
           max-width: 590px;
-          font-size: 17px;
-          line-height: 1.8;
-          margin-bottom: 30px;
+          font-size: 16px;
+          line-height: 1.7;
+          margin-bottom: 24px;
+        }
+
+        /* HERO BUTTON AND HOME ICON */
+
+        .explore-hero-actions {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
         }
 
         .explore-hero-button,
         .explore-cta-button {
-          display: inline-block;
-          background: rgba(45, 100, 148, 0.85);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(0, 122, 204, 0.55);
           color: white;
           text-decoration: none;
-          padding: 15px 28px;
+          padding: 15px 25px;
+          min-height: 48px;
           border-radius: 5px;
           font-size: 14px;
           font-weight: 600;
+          border: 1px solid rgba(255, 255, 255, 0.35);
           transition: 0.3s;
+        }
+
+        .explore-home-icon {
+          width: 48px;
+          height: 48px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(0, 122, 204, 0.42);
+          border: 1px solid rgba(255, 255, 255, 0.5);
+          border-radius: 5px;
+          color: white;
+          text-decoration: none;
+          transition: 0.3s ease;
+          flex-shrink: 0;
+        }
+
+        .explore-home-icon span {
+          font-size: 27px;
+          line-height: 1;
+        }
+
+        .explore-home-icon:hover {
+          background: rgba(0, 122, 204, 0.75);
+          transform: translateY(-2px);
         }
 
         .explore-hero-button:hover,
         .explore-cta-button:hover {
-          background: #c49a5a;
+          background: rgba(0, 122, 204, 0.85);
           transform: translateY(-2px);
         }
 
+        /* HERO SLIDE INDICATORS */
+
         .hero-slide-indicators {
           position: absolute;
-          bottom: 28px;
+          bottom: 22px;
           left: 8%;
           display: flex;
           gap: 10px;
@@ -488,45 +562,26 @@ export default function ExplorePage() {
           background: #c49a5a;
         }
 
-        .explore-intro {
-          text-align: center;
-          max-width: 780px;
-          margin: auto;
-          padding: 85px 25px 45px;
-        }
-
-        .explore-intro h2,
-        .gallery-heading h2,
-        .explore-cta h2 {
-          font-family: 'Playfair Display', serif;
-          font-size: clamp(30px, 4vw, 43px);
-          font-weight: 600;
-          color: #202723;
-          margin: 0 0 16px;
-        }
-
-        .explore-intro p,
-        .gallery-heading p,
-        .explore-cta p {
-          font-size: 15px;
-          line-height: 1.8;
-          color: #68716d;
-        }
+        /* CATEGORY ICONS */
 
         .explore-categories {
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
-          gap: 15px;
-          padding: 25px 5% 55px;
+          align-items: center;
+          gap: 12px;
+          padding: 20px 5% 28px;
+          background: #f8f5ef;
         }
 
         .category-item {
           display: flex;
           align-items: center;
+          justify-content: center;
           gap: 9px;
-          padding: 12px 19px;
-          border: 1px solid rgba(45,100,148,0.20);
+          min-height: 48px;
+          padding: 11px 19px;
+          border: 1px solid rgba(0, 122, 204, 0.20);
           border-radius: 6px;
           background: white;
           color: #315c7c;
@@ -538,30 +593,54 @@ export default function ExplorePage() {
 
         .category-item:hover,
         .category-item.active {
-          background: #2d6494;
+          background: #007ACC;
           color: white;
-          border-color: #2d6494;
+          border-color: #007ACC;
         }
+
+        /* ORIGINAL ICON APPEARANCE PRESERVED */
 
         .category-icon {
           font-size: 17px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
         }
 
+        /* VIDEO GALLERY */
+
         .explore-gallery {
-          padding: 55px 7% 95px;
+          padding: 38px 6% 55px !important;
           background: #fff;
-          scroll-margin-top: 35px;
+          scroll-margin-top: 25px;
         }
 
         .gallery-heading {
           text-align: center;
-          margin-bottom: 45px;
+          margin-bottom: 28px;
+        }
+
+        .gallery-heading h2,
+        .explore-cta h2 {
+          font-family: 'Playfair Display', serif;
+          font-size: clamp(30px, 4vw, 43px);
+          font-weight: 600;
+          color: #202723;
+          margin: 0 0 10px;
+        }
+
+        .gallery-heading p,
+        .explore-cta p {
+          font-size: 14px;
+          line-height: 1.7;
+          color: #68716d;
         }
 
         .explore-video-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 30px;
+          gap: 20px;
           max-width: 1120px;
           margin: auto;
         }
@@ -570,12 +649,12 @@ export default function ExplorePage() {
           background: #f8f5ef;
           border-radius: 9px;
           overflow: hidden;
-          border: 1px solid rgba(45,100,148,0.10);
+          border: 1px solid rgba(0, 122, 204, 0.12);
           transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .explore-video-card:hover {
-          transform: translateY(-5px);
+          transform: translateY(-4px);
           box-shadow: 0 14px 35px rgba(31,50,60,0.10);
         }
 
@@ -583,7 +662,7 @@ export default function ExplorePage() {
           position: relative;
           display: block;
           width: 100%;
-          height: 285px;
+          height: 255px;
           padding: 0;
           border: none;
           background: #dce7ed;
@@ -608,7 +687,7 @@ export default function ExplorePage() {
           width: 62px;
           height: 62px;
           border-radius: 50%;
-          background: rgba(45,100,148,0.88);
+          background: rgba(0, 122, 204, 0.88);
           color: white;
           font-size: 21px;
           padding-left: 4px;
@@ -621,19 +700,19 @@ export default function ExplorePage() {
         }
 
         .video-card-content {
-          padding: 25px 27px 28px;
+          padding: 19px 22px 21px;
         }
 
         .video-card-category {
           font-size: 12px;
-          color: #2d6494;
+          color: #007ACC;
           font-weight: 700;
         }
 
         .video-card-content h3 {
           font-family: 'Playfair Display', serif;
-          font-size: 25px;
-          margin: 12px 0;
+          font-size: 23px;
+          margin: 9px 0;
           color: #202723;
         }
 
@@ -641,14 +720,14 @@ export default function ExplorePage() {
           font-size: 14px;
           line-height: 1.7;
           color: #68716d;
-          margin-bottom: 18px;
+          margin-bottom: 14px;
         }
 
         .watch-video-button {
           background: transparent;
           border: none;
           padding: 0;
-          color: #2d6494;
+          color: #007ACC;
           font-size: 14px;
           font-weight: 700;
           cursor: pointer;
@@ -658,16 +737,20 @@ export default function ExplorePage() {
           margin-left: 7px;
         }
 
+        /* BOOKING SECTION */
+
         .explore-cta {
           text-align: center;
-          padding: 85px 25px;
+          padding: 48px 20px !important;
           background: #f8f5ef;
         }
 
         .explore-cta p {
           max-width: 650px;
-          margin: 0 auto 28px;
+          margin: 0 auto 20px;
         }
+
+        /* VIDEO POPUP */
 
         .video-modal {
           position: fixed;
@@ -722,45 +805,45 @@ export default function ExplorePage() {
           margin-bottom: 5px;
         }
 
+        /* TABLET AND MOBILE */
+
         @media (max-width: 768px) {
+
           .explore-hero {
             height: 540px;
             min-height: 480px;
           }
 
           .explore-hero-content {
-            padding: 135px 7% 90px;
+            padding: 120px 6% 75px;
           }
 
           .explore-hero-content p {
             font-size: 15px;
           }
 
-          .explore-intro {
-            padding-top: 65px;
-          }
-
           .explore-categories {
-            gap: 10px;
-            padding-bottom: 40px;
+            gap: 9px;
+            padding: 18px 4% 22px;
           }
 
           .category-item {
+            min-height: 44px;
             padding: 10px 13px;
             font-size: 12px;
           }
 
           .explore-gallery {
-            padding: 50px 5% 70px;
+            padding: 30px 5% 42px !important;
           }
 
           .explore-video-grid {
             grid-template-columns: 1fr;
-            gap: 22px;
+            gap: 18px;
           }
 
           .video-thumbnail {
-            height: 250px;
+            height: 235px;
           }
 
           .video-modal {
@@ -771,19 +854,47 @@ export default function ExplorePage() {
             top: -14px;
             right: -8px;
           }
+
+          .explore-cta {
+            padding: 42px 20px !important;
+          }
         }
 
         @media (max-width: 420px) {
+
+          .explore-hero-content {
+            padding: 105px 5% 75px;
+          }
+
           .explore-hero-content h1 {
             font-size: 43px;
           }
 
-          .video-thumbnail {
-            height: 215px;
+          .explore-hero-actions {
+            gap: 9px;
           }
 
-          .explore-cta {
-            padding: 65px 20px;
+          .explore-hero-button {
+            padding: 13px 17px;
+            font-size: 13px;
+          }
+
+          .explore-home-icon {
+            width: 46px;
+            height: 46px;
+          }
+
+          .explore-categories {
+            gap: 8px;
+          }
+
+          .category-item {
+            padding: 9px 11px;
+            font-size: 11px;
+          }
+
+          .video-thumbnail {
+            height: 215px;
           }
         }
 
