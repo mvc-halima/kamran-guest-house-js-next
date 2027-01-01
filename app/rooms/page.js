@@ -10,6 +10,39 @@ const roomImages = [
   "/DSC_8688.webp",
 ];
 
+function OccupancyIcon({ people }) {
+  return (
+    <svg
+      width="25"
+      height="22"
+      viewBox="0 0 32 26"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {Array.from({ length: people }).map((_, index) => {
+        const positions =
+          people === 2 ? [10, 22] : [6, 16, 26];
+
+        return (
+          <g key={index}>
+            <circle
+              cx={positions[index]}
+              cy="6"
+              r="3.5"
+              fill="currentColor"
+            />
+            <path
+              d={`M${positions[index] - 5} 22V17C${positions[index] - 5} 13.5 ${positions[index] - 2.5} 12 ${positions[index]} 12C${positions[index] + 2.5} 12 ${positions[index] + 5} 13.5 ${positions[index] + 5} 17V22Z`}
+              fill="currentColor"
+            />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export default function Rooms() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [imagesReady, setImagesReady] = useState(false);
@@ -17,26 +50,33 @@ export default function Rooms() {
   useEffect(() => {
     let cancelled = false;
 
-    const preloadImages = roomImages.map((src) => {
-      return new Promise((resolve) => {
-        const image = new Image();
-        image.src = src;
+    const firstImage = new Image();
 
-        if (image.complete) {
-          resolve();
-        } else {
-          image.onload = resolve;
-          image.onerror = resolve;
-        }
-      });
-    });
+    firstImage.src = roomImages[0];
 
-    Promise.all(preloadImages).then(() => {
-      if (!cancelled) setImagesReady(true);
+    const showFirstImage = () => {
+      if (!cancelled) {
+        setImagesReady(true);
+      }
+    };
+
+    if (firstImage.complete && firstImage.naturalWidth > 0) {
+      showFirstImage();
+    } else {
+      firstImage.onload = showFirstImage;
+      firstImage.onerror = showFirstImage;
+    }
+
+    // Preload the remaining images without delaying the first image.
+    roomImages.slice(1).forEach((src) => {
+      const image = new Image();
+      image.src = src;
     });
 
     return () => {
       cancelled = true;
+      firstImage.onload = null;
+      firstImage.onerror = null;
     };
   }, []);
 
@@ -59,6 +99,7 @@ export default function Rooms() {
                 alt={`Kamran Guest House room ${index + 1}`}
                 fetchPriority={index === 0 ? "high" : "auto"}
                 loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
               />
             </div>
           ))}
@@ -66,14 +107,28 @@ export default function Rooms() {
 
         <div className="rooms-hero-overlay"></div>
 
-        {/* SMALL WHITE HOME BUTTON */}
+        {/* TOP HOME BUTTON */}
         <a
           href="/"
           className="rooms-home-button"
           aria-label="Go to Home"
-          title="Go to Home"
+          title="Home"
         >
-          <span>⌂</span>
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m3 10 9-7 9 7" />
+            <path d="M5 9v12h14V9" />
+            <path d="M9 21v-7h6v7" />
+          </svg>
           <span>Home</span>
         </a>
 
@@ -91,14 +146,18 @@ export default function Rooms() {
           <div className="occupancy-options">
 
             <a href="#two-occupancy" className="occupancy-option">
-              <span className="occupancy-icon">🛏️</span>
-              <span className="occupancy-label">2 Occupancy</span>
+              <span className="occupancy-icon">
+                <OccupancyIcon people={2} />
+              </span>
+              <span className="occupancy-label">2 Seater</span>
               <span className="occupancy-arrow">Explore Room ↓</span>
             </a>
 
             <a href="#three-occupancy" className="occupancy-option">
-              <span className="occupancy-icon">🛏️</span>
-              <span className="occupancy-label">3 Occupancy</span>
+              <span className="occupancy-icon">
+                <OccupancyIcon people={3} />
+              </span>
+              <span className="occupancy-label">3 Seater</span>
               <span className="occupancy-arrow">Explore Room ↓</span>
             </a>
 
