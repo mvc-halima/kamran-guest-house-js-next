@@ -54,87 +54,35 @@ const categories = [
   { name: "Facilities", icon: "✨" },
 ];
 
-const heroVideos = [
-  videos[0],
-  videos[1],
-  videos[4],
-];
+const heroVideos = [videos[0], videos[1], videos[4]];
 
 export default function ExplorePage() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [readySlides, setReadySlides] = useState([]);
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedVideo, setSelectedVideo] = useState(null);
-  const [firstVideoReady, setFirstVideoReady] = useState(false);
 
   const heroRefs = useRef([]);
-  const activeSlideRef = useRef(0);
 
-  // PRELOAD HERO VIDEOS
+  // PRELOAD ALL HERO VIDEOS
   useEffect(() => {
-    let cancelled = false;
-
-    const firstVideo = heroRefs.current[0];
-
-    if (!firstVideo) return;
-
-    const handleFirstVideoReady = () => {
-      if (!cancelled) {
-        setFirstVideoReady(true);
-      }
-    };
-
-    if (firstVideo.readyState >= 2) {
-      handleFirstVideoReady();
-    } else {
-      firstVideo.addEventListener(
-        "canplay",
-        handleFirstVideoReady
-      );
-
-      firstVideo.addEventListener(
-        "loadeddata",
-        handleFirstVideoReady
-      );
-
-      firstVideo.load();
-    }
-
-    // Start loading the remaining hero videos.
-    heroRefs.current.forEach((video, index) => {
-      if (video && index !== 0) {
-        video.load();
-      }
+    heroRefs.current.forEach((video) => {
+      if (video) video.load();
     });
-
-    return () => {
-      cancelled = true;
-
-      firstVideo.removeEventListener(
-        "canplay",
-        handleFirstVideoReady
-      );
-
-      firstVideo.removeEventListener(
-        "loadeddata",
-        handleFirstVideoReady
-      );
-    };
   }, []);
 
-  // AUTOMATIC HERO SLIDESHOW
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveSlide((previous) => {
-        const next = (previous + 1) % heroVideos.length;
-        activeSlideRef.current = next;
-        return next;
-      });
-    }, 7000);
+  // RECORD WHEN EACH VIDEO IS READY
+  const handleVideoReady = (index, element) => {
+    setReadySlides((previous) =>
+      previous.includes(index) ? previous : [...previous, index]
+    );
 
-    return () => clearInterval(interval);
-  }, []);
+    if (index === activeSlide && element.paused) {
+      element.play().catch(() => {});
+    }
+  };
 
-  // PLAY ONLY THE ACTIVE HERO VIDEO
+  // PLAY ACTIVE VIDEO
   useEffect(() => {
     heroRefs.current.forEach((video, index) => {
       if (!video) return;
@@ -144,14 +92,30 @@ export default function ExplorePage() {
           video.currentTime = 0;
         }
 
-        video.play().catch(() => {});
+        if (readySlides.includes(index)) {
+          video.play().catch(() => {});
+        }
       } else {
         video.pause();
       }
     });
-  }, [activeSlide]);
+  }, [activeSlide, readySlides]);
 
-  // REPEAT SHORT HERO VIDEO SECTION
+  // AUTOMATIC SLIDESHOW
+  // Only switch when the next video is ready.
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const next = (activeSlide + 1) % heroVideos.length;
+
+      if (readySlides.includes(next)) {
+        setActiveSlide(next);
+      }
+    }, 7000);
+
+    return () => clearInterval(interval);
+  }, [activeSlide, readySlides]);
+
+  // REPEAT SHORT HERO CLIPS
   const handleHeroTimeUpdate = (video) => {
     if (video.currentTime >= 6.5) {
       video.currentTime = 0;
@@ -159,13 +123,14 @@ export default function ExplorePage() {
     }
   };
 
-  // MANUAL HERO SLIDE CHANGE
+  // MANUAL SLIDE CHANGE
   const changeHeroSlide = (index) => {
-    activeSlideRef.current = index;
-    setActiveSlide(index);
+    if (readySlides.includes(index)) {
+      setActiveSlide(index);
+    }
   };
 
-  // CLOSE POPUP WITH ESCAPE KEY
+  // CLOSE VIDEO POPUP WITH ESCAPE
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -204,7 +169,6 @@ export default function ExplorePage() {
 
       <section className="explore-hero">
 
-        {/* HERO VIDEO SLIDESHOW */}
         <div className="explore-hero-videos">
 
           {heroVideos.map((video, index) => (
@@ -215,10 +179,6 @@ export default function ExplorePage() {
               }}
               className={`explore-hero-video ${
                 activeSlide === index ? "active" : ""
-              } ${
-                index === 0 && firstVideoReady
-                  ? "video-ready"
-                  : ""
               }`}
               src={video.src}
               muted
@@ -226,18 +186,12 @@ export default function ExplorePage() {
               playsInline
               loop={false}
               preload="auto"
-              onCanPlay={(event) => {
-                if (index === 0) {
-                  setFirstVideoReady(true);
-                }
-
-                event.currentTarget.classList.add("video-ready");
-              }}
-              onLoadedData={() => {
-                if (index === 0) {
-                  setFirstVideoReady(true);
-                }
-              }}
+              onCanPlay={(event) =>
+                handleVideoReady(index, event.currentTarget)
+              }
+              onLoadedData={(event) =>
+                handleVideoReady(index, event.currentTarget)
+              }
               onTimeUpdate={(event) =>
                 handleHeroTimeUpdate(event.currentTarget)
               }
@@ -246,10 +200,12 @@ export default function ExplorePage() {
 
         </div>
 
-        {/* TRANSPARENT BLUE OVERLAY */}
+        {/* ORIGINAL TRANSPARENT BLUE OVERLAY */}
+
         <div className="explore-hero-overlay"></div>
 
-        {/* SMALL WHITE HOME ICON AT TOP */}
+        {/* WHITE HOME ICON */}
+
         <a
           href="/"
           className="explore-top-home"
@@ -274,6 +230,7 @@ export default function ExplorePage() {
         </a>
 
         {/* HERO CONTENT */}
+
         <div className="explore-hero-content">
 
           <span className="explore-eyebrow">
@@ -291,19 +248,18 @@ export default function ExplorePage() {
           </p>
 
           <div className="explore-hero-actions">
-
             <a
               href="#explore-gallery"
               className="explore-hero-button"
             >
               Discover Our Property
             </a>
-
           </div>
 
         </div>
 
-        {/* HERO SLIDE INDICATORS */}
+        {/* SLIDE INDICATORS */}
+
         <div className="hero-slide-indicators">
 
           {heroVideos.map((video, index) => (
@@ -311,6 +267,7 @@ export default function ExplorePage() {
               key={video.id}
               className={activeSlide === index ? "selected" : ""}
               onClick={() => changeHeroSlide(index)}
+              disabled={!readySlides.includes(index)}
               aria-label={`Show ${video.title}`}
             />
           ))}
@@ -344,7 +301,6 @@ export default function ExplorePage() {
             <span className="category-icon">
               {category.icon}
             </span>
-
             <span>{category.name}</span>
           </button>
         ))}
@@ -389,7 +345,6 @@ export default function ExplorePage() {
                 onClick={() => setSelectedVideo(video)}
                 aria-label={`Play ${video.title}`}
               >
-
                 <video
                   src={video.src}
                   muted
@@ -400,7 +355,6 @@ export default function ExplorePage() {
                 <span className="video-play-button">
                   ▶
                 </span>
-
               </button>
 
               <div className="video-card-content">
@@ -450,7 +404,7 @@ export default function ExplorePage() {
 
       </section>
 
-      {/* FULL VIDEO POPUP */}
+      {/* VIDEO POPUP */}
 
       {selectedVideo && (
         <div
@@ -500,7 +454,7 @@ export default function ExplorePage() {
           font-family: 'DM Sans', sans-serif;
         }
 
-        /* HERO SECTION */
+        /* HERO */
 
         .explore-hero {
           position: relative;
@@ -509,16 +463,14 @@ export default function ExplorePage() {
           padding: 0 !important;
           overflow: hidden;
           isolation: isolate;
-          background: #202723;
+          background: transparent !important;
         }
-
-        /* HERO VIDEO LAYER */
 
         .explore-hero-videos {
           position: absolute;
           inset: 0;
           z-index: 0;
-          background: #202723;
+          background: transparent !important;
         }
 
         .explore-hero-video {
@@ -529,19 +481,16 @@ export default function ExplorePage() {
           height: 100%;
           object-fit: cover;
           opacity: 0;
-          visibility: hidden;
-          transition: opacity 1.2s ease-in-out;
-        }
-
-        .explore-hero-video.video-ready {
           visibility: visible;
+          transition: opacity 1.2s ease-in-out;
+          pointer-events: none;
         }
 
-        .explore-hero-video.active.video-ready {
+        .explore-hero-video.active {
           opacity: 1;
         }
 
-        /* BLUE TRANSPARENT OVERLAY */
+        /* ORIGINAL TRANSPARENT OVERLAY */
 
         .explore-hero-overlay {
           position: absolute;
@@ -556,7 +505,7 @@ export default function ExplorePage() {
           );
         }
 
-        /* TOP HOME ICON */
+        /* HOME ICON */
 
         .explore-top-home {
           position: absolute;
@@ -619,14 +568,14 @@ export default function ExplorePage() {
           margin-bottom: 24px;
         }
 
-        /* HERO BUTTON */
-
         .explore-hero-actions {
           display: flex;
           align-items: center;
           gap: 12px;
           flex-wrap: wrap;
         }
+
+        /* BUTTON COLOURS PRESERVED */
 
         .explore-hero-button,
         .explore-cta-button {
@@ -651,7 +600,7 @@ export default function ExplorePage() {
           transform: translateY(-2px);
         }
 
-        /* HERO SLIDE INDICATORS */
+        /* INDICATORS */
 
         .hero-slide-indicators {
           position: absolute;
@@ -677,7 +626,11 @@ export default function ExplorePage() {
           background: #c49a5a;
         }
 
-        /* CATEGORY ICONS */
+        .hero-slide-indicators button:disabled {
+          cursor: default;
+        }
+
+        /* CATEGORIES */
 
         .explore-categories {
           display: flex;
@@ -713,8 +666,6 @@ export default function ExplorePage() {
           border-color: #2D6494;
         }
 
-        /* ORIGINAL CATEGORY ICON COLOURS */
-
         .category-icon {
           font-size: 17px;
           display: inline-flex;
@@ -723,7 +674,7 @@ export default function ExplorePage() {
           line-height: 1;
         }
 
-        /* VIDEO GALLERY */
+        /* GALLERY */
 
         .explore-gallery {
           padding: 38px 6% 55px !important;
@@ -755,12 +706,15 @@ export default function ExplorePage() {
         .explore-video-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 20px;
+          gap: 22px;
           max-width: 1120px;
           margin: auto;
+          align-items: stretch;
         }
 
         .explore-video-card {
+          display: flex;
+          flex-direction: column;
           background: #f8f5ef;
           border-radius: 9px;
           overflow: hidden;
@@ -815,6 +769,7 @@ export default function ExplorePage() {
         }
 
         .video-card-content {
+          flex: 1;
           padding: 19px 22px 21px;
         }
 
