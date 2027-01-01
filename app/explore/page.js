@@ -63,74 +63,124 @@ export default function ExplorePage() {
   const [selectedVideo, setSelectedVideo] = useState(null);
 
   const heroRefs = useRef([]);
+  const activeSlideRef = useRef(0);
+  const readySlidesRef = useRef(new Set());
+  const switchTimerRef = useRef(null);
+  const switchingRef = useRef(false);
 
-  // PRELOAD ALL HERO VIDEOS
+  // Keep the active slide reference updated.
+  useEffect(() => {
+    activeSlideRef.current = activeSlide;
+  }, [activeSlide]);
+
+  // Preload all three hero videos.
   useEffect(() => {
     heroRefs.current.forEach((video) => {
-      if (video) video.load();
+      if (video) {
+        video.load();
+      }
     });
+
+    return () => {
+      if (switchTimerRef.current) {
+        clearTimeout(switchTimerRef.current);
+      }
+    };
   }, []);
 
-  // RECORD WHEN EACH VIDEO IS READY
-  const handleVideoReady = (index, element) => {
+  // Record video readiness.
+  const handleVideoReady = (index) => {
+    readySlidesRef.current.add(index);
+
     setReadySlides((previous) =>
       previous.includes(index) ? previous : [...previous, index]
     );
 
-    if (index === activeSlide && element.paused) {
-      element.play().catch(() => {});
+    if (index === activeSlideRef.current) {
+      const video = heroRefs.current[index];
+
+      if (video && video.paused) {
+        video.play().catch(() => {});
+      }
     }
   };
 
-  // PLAY ACTIVE VIDEO
+  // Play only the active hero video.
   useEffect(() => {
     heroRefs.current.forEach((video, index) => {
       if (!video) return;
 
       if (index === activeSlide) {
-        if (video.currentTime >= 6.5) {
-          video.currentTime = 0;
-        }
-
-        if (readySlides.includes(index)) {
-          video.play().catch(() => {});
-        }
+        video.play().catch(() => {});
       } else {
         video.pause();
       }
     });
   }, [activeSlide, readySlides]);
 
-  // AUTOMATIC SLIDESHOW
-  // Only switch when the next video is ready.
+  // Switch to the next video only after it is ready.
   useEffect(() => {
-    const interval = setInterval(() => {
-      const next = (activeSlide + 1) % heroVideos.length;
-
-      if (readySlides.includes(next)) {
-        setActiveSlide(next);
+    const scheduleNext = () => {
+      if (switchTimerRef.current) {
+        clearTimeout(switchTimerRef.current);
       }
-    }, 7000);
 
-    return () => clearInterval(interval);
+      switchTimerRef.current = setTimeout(() => {
+        if (switchingRef.current) return;
+
+        const current = activeSlideRef.current;
+        const next = (current + 1) % heroVideos.length;
+
+        if (!readySlidesRef.current.has(next)) {
+          scheduleNext();
+          return;
+        }
+
+        switchingRef.current = true;
+        setActiveSlide(next);
+
+        // Allow the crossfade to finish before scheduling again.
+        setTimeout(() => {
+          switchingRef.current = false;
+          scheduleNext();
+        }, 1300);
+      }, 6500);
+    };
+
+    if (readySlides.includes(activeSlide)) {
+      scheduleNext();
+    }
+
+    return () => {
+      if (switchTimerRef.current) {
+        clearTimeout(switchTimerRef.current);
+      }
+    };
   }, [activeSlide, readySlides]);
 
-  // REPEAT SHORT HERO CLIPS
+  // Repeat each hero clip after 6.5 seconds.
   const handleHeroTimeUpdate = (video) => {
     if (video.currentTime >= 6.5) {
       video.currentTime = 0;
-      video.play().catch(() => {});
+
+      if (!video.paused) {
+        video.play().catch(() => {});
+      }
     }
   };
 
-  // MANUAL SLIDE CHANGE
+  // Manual slide selection.
   const changeHeroSlide = (index) => {
-    if (readySlides.includes(index)) {
-      setActiveSlide(index);
+    if (!readySlidesRef.current.has(index)) return;
+
+    if (switchTimerRef.current) {
+      clearTimeout(switchTimerRef.current);
     }
+
+    setActiveSlide(index);
   };
 
-  // CLOSE VIDEO POPUP WITH ESCAPE
+  // Close video popup with Escape.
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -145,15 +195,13 @@ export default function ExplorePage() {
     };
   }, []);
 
-  // FILTER VIDEOS
+  // Filter gallery videos.
   const filteredVideos =
     activeCategory === "All"
       ? videos
-      : videos.filter(
-          (video) => video.category === activeCategory
-        );
+      : videos.filter((video) => video.category === activeCategory);
 
-  // CATEGORY CLICK
+  // Category selection.
   const handleCategoryClick = (category) => {
     setActiveCategory(category);
 
@@ -170,7 +218,6 @@ export default function ExplorePage() {
       <section className="explore-hero">
 
         <div className="explore-hero-videos">
-
           {heroVideos.map((video, index) => (
             <video
               key={video.id}
@@ -182,29 +229,20 @@ export default function ExplorePage() {
               }`}
               src={video.src}
               muted
-              autoPlay={index === 0}
               playsInline
-              loop={false}
               preload="auto"
-              onCanPlay={(event) =>
-                handleVideoReady(index, event.currentTarget)
-              }
-              onLoadedData={(event) =>
-                handleVideoReady(index, event.currentTarget)
-              }
+              onCanPlay={() => handleVideoReady(index)}
+              onLoadedData={() => handleVideoReady(index)}
               onTimeUpdate={(event) =>
                 handleHeroTimeUpdate(event.currentTarget)
               }
             />
           ))}
-
         </div>
 
-        {/* ORIGINAL TRANSPARENT BLUE OVERLAY */}
+        <div className="explore-hero-overlay" />
 
-        <div className="explore-hero-overlay"></div>
-
-        {/* WHITE HOME ICON */}
+        {/* HOME ICON */}
 
         <a
           href="/"
@@ -261,7 +299,6 @@ export default function ExplorePage() {
         {/* SLIDE INDICATORS */}
 
         <div className="hero-slide-indicators">
-
           {heroVideos.map((video, index) => (
             <button
               key={video.id}
@@ -271,7 +308,6 @@ export default function ExplorePage() {
               aria-label={`Show ${video.title}`}
             />
           ))}
-
         </div>
 
       </section>
@@ -476,7 +512,6 @@ export default function ExplorePage() {
         .explore-hero-video {
           position: absolute;
           inset: 0;
-          z-index: 0;
           width: 100%;
           height: 100%;
           object-fit: cover;
@@ -490,7 +525,7 @@ export default function ExplorePage() {
           opacity: 1;
         }
 
-        /* ORIGINAL TRANSPARENT OVERLAY */
+        /* TRANSPARENT BLUE OVERLAY */
 
         .explore-hero-overlay {
           position: absolute;
@@ -499,9 +534,9 @@ export default function ExplorePage() {
           pointer-events: none;
           background: linear-gradient(
             90deg,
-            rgba(45, 100, 148, 0.48),
-            rgba(45, 100, 148, 0.24),
-            rgba(45, 100, 148, 0.08)
+            rgba(22, 139, 210, 0.30),
+            rgba(22, 139, 210, 0.16),
+            rgba(22, 139, 210, 0.04)
           );
         }
 
@@ -575,14 +610,14 @@ export default function ExplorePage() {
           flex-wrap: wrap;
         }
 
-        /* BUTTON COLOURS PRESERVED */
+        /* BRIGHT VS CODE BLUE BUTTONS */
 
         .explore-hero-button,
         .explore-cta-button {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          background: rgba(45, 100, 148, 0.75);
+          background: rgba(22, 139, 210, 0.85);
           color: white;
           text-decoration: none;
           padding: 15px 25px;
@@ -596,7 +631,7 @@ export default function ExplorePage() {
 
         .explore-hero-button:hover,
         .explore-cta-button:hover {
-          background: #2D6494;
+          background: #2196E3;
           transform: translateY(-2px);
         }
 
@@ -649,7 +684,7 @@ export default function ExplorePage() {
           gap: 9px;
           min-height: 48px;
           padding: 11px 19px;
-          border: 1px solid rgba(45, 100, 148, 0.20);
+          border: 1px solid rgba(22, 139, 210, 0.20);
           border-radius: 6px;
           background: white;
           color: #315c7c;
@@ -661,9 +696,9 @@ export default function ExplorePage() {
 
         .category-item:hover,
         .category-item.active {
-          background: #2D6494;
+          background: #168BD2;
           color: white;
-          border-color: #2D6494;
+          border-color: #168BD2;
         }
 
         .category-icon {
@@ -718,7 +753,7 @@ export default function ExplorePage() {
           background: #f8f5ef;
           border-radius: 9px;
           overflow: hidden;
-          border: 1px solid rgba(45, 100, 148, 0.12);
+          border: 1px solid rgba(22, 139, 210, 0.12);
           transition: transform 0.3s, box-shadow 0.3s;
         }
 
@@ -756,7 +791,7 @@ export default function ExplorePage() {
           width: 62px;
           height: 62px;
           border-radius: 50%;
-          background: rgba(45, 100, 148, 0.88);
+          background: rgba(22, 139, 210, 0.88);
           color: white;
           font-size: 21px;
           padding-left: 4px;
@@ -775,7 +810,7 @@ export default function ExplorePage() {
 
         .video-card-category {
           font-size: 12px;
-          color: #2D6494;
+          color: #168BD2;
           font-weight: 700;
         }
 
@@ -797,7 +832,7 @@ export default function ExplorePage() {
           background: transparent;
           border: none;
           padding: 0;
-          color: #2D6494;
+          color: #168BD2;
           font-size: 14px;
           font-weight: 700;
           cursor: pointer;
