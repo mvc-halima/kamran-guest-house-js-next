@@ -2599,6 +2599,101 @@ html {
   scroll-margin-top: 30px;
 }
 
+/* FIX ROOMS HERO HOME BUTTON */
+.rooms-page .rooms-hero {
+  position: relative !important;
+}
+
+.rooms-page .rooms-home-button {
+  position: absolute !important;
+  top: 18px !important;
+  left: 25px !important;
+  z-index: 999 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+
+  width: auto !important;
+  height: 34px !important;
+  padding: 0 11px !important;
+
+  color: #ffffff !important;
+  background: rgba(45, 100, 148, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 5px !important;
+
+  text-decoration: none !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.rooms-page .rooms-home-button:hover {
+  background: #2D6494 !important;
+}
+
+/* MAKE OCCUPANCY BUTTONS SMALLER */
+.rooms-page .occupancy-options {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+
+.rooms-page .occupancy-option {
+  width: 145px !important;
+  min-width: 145px !important;
+  max-width: 145px !important;
+  height: 105px !important;
+  min-height: 105px !important;
+
+  padding: 10px !important;
+  gap: 5px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* SMALL, VISIBLE BLUE OCCUPANCY ICONS */
+.rooms-page .occupancy-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #2D6494 !important;
+}
+
+.rooms-page .occupancy-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.rooms-page .occupancy-label {
+  font-size: 13px !important;
+}
+
+.rooms-page .occupancy-arrow {
+  font-size: 10px !important;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .rooms-page .rooms-home-button {
+    top: 12px !important;
+    left: 14px !important;
+    height: 31px !important;
+  }
+
+  .rooms-page .occupancy-option {
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+    height: 95px !important;
+    min-height: 95px !important;
+  }
+}
+
+
 
 
 
