@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const roomImages = [
   "/DSC_8687.webp",
@@ -12,28 +12,70 @@ const roomImages = [
 
 export default function Rooms() {
   const [selectedImage, setSelectedImage] = useState(null);
+  const [imagesReady, setImagesReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const preloadImages = roomImages.map((src) => {
+      return new Promise((resolve) => {
+        const image = new Image();
+        image.src = src;
+
+        if (image.complete) {
+          resolve();
+        } else {
+          image.onload = resolve;
+          image.onerror = resolve;
+        }
+      });
+    });
+
+    Promise.all(preloadImages).then(() => {
+      if (!cancelled) setImagesReady(true);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <main className="rooms-page">
 
-      {/* ROOMS HERO WITH FOUR IMAGE SLIDESHOW */}
+      {/* ROOMS HERO */}
       <section className="rooms-hero rooms-hero-full">
 
         <div className="rooms-hero-slideshow">
           {roomImages.map((image, index) => (
             <div
               key={image}
-              className={`rooms-hero-slide rooms-slide-${index + 1}`}
+              className={`rooms-hero-slide rooms-slide-${index + 1} ${
+                imagesReady ? "rooms-images-ready" : ""
+              }`}
             >
               <img
                 src={image}
                 alt={`Kamran Guest House room ${index + 1}`}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                loading={index === 0 ? "eager" : "lazy"}
               />
             </div>
           ))}
         </div>
 
         <div className="rooms-hero-overlay"></div>
+
+        {/* SMALL WHITE HOME BUTTON */}
+        <a
+          href="/"
+          className="rooms-home-button"
+          aria-label="Go to Home"
+          title="Go to Home"
+        >
+          <span>⌂</span>
+          <span>Home</span>
+        </a>
 
         <div className="rooms-hero-content">
           <span>COMFORT & HOSPITALITY</span>
@@ -45,7 +87,7 @@ export default function Rooms() {
             your stay at Kamran Guest House relaxing and memorable.
           </p>
 
-          {/* OCCUPANCY OPTIONS */}
+          {/* COMPACT OCCUPANCY OPTIONS */}
           <div className="occupancy-options">
 
             <a href="#two-occupancy" className="occupancy-option">
@@ -70,10 +112,8 @@ export default function Rooms() {
       </section>
 
       {/* 2-SEATER ROOM */}
-      <section
-        className="room-type-section"
-        id="two-occupancy"
-      >
+      <section className="room-type-section" id="two-occupancy">
+
         <div className="room-type-heading">
           <span>COMFORTABLE ACCOMMODATION</span>
           <h2>2-Seater Room</h2>
@@ -88,15 +128,13 @@ export default function Rooms() {
           <img
             src="/DSC_8687.webp"
             alt="2-seater room at Kamran Guest House"
-            onClick={() => setSelectedImage("/DSC_8687.JPG")}
+            onClick={() => setSelectedImage("/DSC_8687.webp")}
           />
 
           <img
             src="/DSC_8686.webp"
             alt="2-seater guest room interior"
-            onClick={() =>
-              setSelectedImage("/DSC_8686%20(1).JPG")
-            }
+            onClick={() => setSelectedImage("/DSC_8686.webp")}
           />
         </div>
 
@@ -117,6 +155,7 @@ export default function Rooms() {
         className="room-type-section room-type-alternate"
         id="three-occupancy"
       >
+
         <div className="room-type-heading">
           <span>SPACIOUS & RELAXING</span>
           <h2>3-Seater Room</h2>
@@ -131,13 +170,13 @@ export default function Rooms() {
           <img
             src="/DSC_8699.webp"
             alt="3-seater room at Kamran Guest House"
-            onClick={() => setSelectedImage("/DSC_8699.JPG")}
+            onClick={() => setSelectedImage("/DSC_8699.webp")}
           />
 
           <img
             src="/DSC_8688.webp"
             alt="3-seater guest room interior"
-            onClick={() => setSelectedImage("/DSC_8688.JPG")}
+            onClick={() => setSelectedImage("/DSC_8688.webp")}
           />
         </div>
 
