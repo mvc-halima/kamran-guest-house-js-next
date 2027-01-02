@@ -2844,6 +2844,46 @@ html {
   }
 }
 
+/* FORCE FOOTER BACKGROUND AND LAYOUT */
+
+footer.site-footer,
+.site-footer {
+  display: block !important;
+  width: 100% !important;
+  background-color: #168BD2 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  padding: 48px 7% 0 !important;
+  box-sizing: border-box !important;
+  margin-top: 0 !important;
+}
+
+.site-footer h3,
+.site-footer p,
+.site-footer a {
+  color: #ffffff !important;
+}
+
+.site-footer .footer-container {
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr 1.3fr !important;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 55px;
+}
+
+@media (max-width: 768px) {
+  footer.site-footer,
+  .site-footer {
+    padding: 38px 7% 0 !important;
+  }
+
+  .site-footer .footer-container {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+  }
+}
+
 
 
 
