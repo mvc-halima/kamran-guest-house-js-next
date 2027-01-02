@@ -192,41 +192,100 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer id="contact">
+      
+{/* FOOTER */}
+<footer id="contact" className="site-footer">
 
-        <div>
-          <h3>KAMRAN GUEST HOUSE</h3>
+  <div className="footer-container">
 
-          <p>
-            Experience comfort, hospitality and relaxation
-            in the heart of Mirpur, AJK.
-          </p>
-        </div>
+    {/* ABOUT */}
+    <div className="footer-column footer-about">
+      <h3>KAMRAN GUEST HOUSE</h3>
 
-        <div>
-          <h3>Quick Links</h3>
+      <p>
+        Experience comfort, hospitality and relaxation
+        in the heart of Mirpur, AJK.
+      </p>
 
-          <a href="#home">Home</a>
-          <a href="/rooms">Our Rooms</a>
-          <a href="#about">About Us</a>
-          <a href="/explore">Explore Every Corner</a>
-          <a href="#facilities">Facilities</a>
-        </div>
+      <div className="footer-socials">
+        <a
+          href="https://www.instagram.com/kamranguesthousemirpur/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" />
+          </svg>
+        </a>
 
-        <div>
-          <h3>Contact Us</h3>
+        <a href="mailto:book@kamranguesthouse.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 7 9-7" />
+          </svg>
+        </a>
 
-          <p>Mirpur, Azad Kashmir, Pakistan</p>
-          <p>Contact: Add your phone number</p>
-          <p>Email: Add your email</p>
-        </div>
+        <a
+          href="https://wa.me/923192181797"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z" />
+            <path d="M8.5 8.5c.5 3 2 4.5 5 5.5l1-1.2 2 1c-.3 1.5-1.5 2.2-3 2-3.5-.8-6.5-3.8-7-6.5-.2-1.5.5-2.5 2-2.8l1 2-1 1Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
 
-        <p className="copyright">
-          © 2026 Kamran Guest House. All Rights Reserved.
-        </p>
+    {/* QUICK LINKS */}
+    <div className="footer-column">
+      <h3>Quick Links</h3>
 
-      </footer>
-    </>
-  );
-}
+      <a href="#home">Home</a>
+      <a href="/rooms">Our Rooms</a>
+      <a href="#about">About Us</a>
+      <a href="/explore">Explore Every Corner</a>
+      <a href="#facilities">Facilities</a>
+    </div>
+
+    {/* CONTACT */}
+    <div className="footer-column footer-contact">
+      <h3>Contact Us</h3>
+
+      <p>
+        <span>📍</span>
+        Mirpur, Azad Kashmir, Pakistan
+      </p>
+
+      <a href="tel:+923192181797">
+        <span>☎</span>
+        +92 319 2181797
+      </a>
+
+      <a href="mailto:book@kamranguesthouse.com">
+        <span>✉</span>
+        book@kamranguesthouse.com
+      </a>
+
+      <a
+        href="https://wa.me/923192181797"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>💬</span>
+        WhatsApp Us
+      </a>
+    </div>
+
+  </div>
+
+  <div className="footer-bottom">
+    <p>© 2027 Kamran Guest House. All Rights Reserved.</p>
+  </div>
+
+</footer>
